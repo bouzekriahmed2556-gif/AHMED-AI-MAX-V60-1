@@ -1,0 +1,17 @@
+AHMED AI MAX V50 OMEGA ULTIMATE
+
+1) فك ضغط الحزمة إلى مجلد مستقل.
+2) تأكد من Node.js 22.19 أو أحدث.
+3) افتح CMD داخل المجلد.
+4) نفّذ: npm ci
+5) نفّذ: npm test
+6) للتشغيل المحلي: npx wrangler dev
+7) للنشر: npx wrangler login ثم npx wrangler deploy
+
+لا تنشئ قاعدة D1 جديدة ولا تحذف الأسرار الحالية. V50 لا تحتوي على ترحيل D1 جديد.
+راجع README_V50_AR.md لمعرفة حدود GAME STUDIO وAPP FORGE وملفات PDF.
+
+على Windows يمكن استعمال:
+- CHECK_DEPLOY_V50.bat لفحص البيئة.
+- OPEN_DEPLOY_V50.bat لفتح نافذة النشر.
+- DEPLOY_V50.bat لتشغيل الاختبارات ثم نشر Worker.

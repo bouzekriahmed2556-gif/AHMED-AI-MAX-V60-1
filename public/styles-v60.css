@@ -1,0 +1,26 @@
+/* AHMED AI MAX V60 — OMEGA GENESIS visual refresh */
+:root{--bg:#07111c;--panel:#0d1b29;--panel2:#122638;--line:#203b50;--text:#edf8ff;--muted:#91aabd;--violet:#5cc8dc;--cyan:#63e0d0;--green:#70ddb4;--red:#ff8294;--v60-blue:#2684ff;--v60-teal:#20c9b5}
+body{background:radial-gradient(ellipse at 82% -12%,#12445a 0,transparent 34%),radial-gradient(ellipse at 8% 90%,#102c46 0,transparent 30%),var(--bg);color:var(--text)}
+.sidebar{background:linear-gradient(180deg,#0b1a29,#08131f);border-color:#1d3b50}.brand-mark{background:linear-gradient(145deg,#67e6d0,#2384bd);box-shadow:0 0 24px #39c9d455}.new-chat{background:linear-gradient(110deg,#123e50,#12304b);border-color:#267b91}.nav-item i{color:#62d9d0}.nav-item.active,.nav-item:hover,.conversation-link.selected,.conversation-link:hover{background:#143044;border-color:#24516a}.topbar{border-color:#1d3b50;background:#091724cc;backdrop-filter:blur(14px)}
+.card,.result{background:linear-gradient(145deg,#102438,#0b1927);border-color:#204158}.btn{background:linear-gradient(110deg,#168e9d,#1769a7);border-color:#269eb0;box-shadow:0 5px 18px #0a829022}.btn.secondary,.icon-btn,.unified-shell .icon-btn{background:#11283a;border-color:#28506a}.input,textarea,.composer-box{background:#091927;border-color:#24465d}.input:focus,textarea:focus{border-color:#42c9cf;box-shadow:0 0 0 3px #36c9c51a}.bubble{background:#10283a;border-color:#24475d}.bubble.user{background:#123b50;border-color:#26758b}.tag{background:#103744;color:#a9f5e8;border-color:#216477}.eyebrow,.module-icon{color:#65ded0}.orb{background:radial-gradient(circle at 40% 35%,#b7fff0,#2e9fc2 30%,#153e5a 57%,#0b1827 70%);box-shadow:0 0 55px #2fb9c044,inset 0 0 28px #d8ffff44}.offline-pill{border-color:#246453;color:#9be8c9}
+/* Source lists stay available to internal retrieval, but are not displayed as chat furniture. */
+.chat-log .source-card,.chat-log [data-source-list],.chat-log .sources-panel,.chat-log .citation-list{display:none!important}
+/* Compact and responsive workspace */
+.unified-content{width:min(1120px,100%);padding:clamp(12px,2.2vw,28px)}.unified-shell .sidebar{width:270px}.composer-box{border-radius:18px;box-shadow:0 12px 38px #0002}.composer-tools{gap:8px}.tool-button,.send-button{border-radius:12px}.module-card:hover{transform:translateY(-2px);border-color:#3ba8bb;box-shadow:0 10px 25px #0002}
+.max-atelier{border:1px solid #28536a;border-radius:16px;background:linear-gradient(145deg,#102b3b,#0c1c2a);padding:12px}.max-shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.max-shop-item{min-width:0;border:1px solid #28536a!important;background:#10283a!important;border-radius:12px!important;padding:10px!important;color:var(--text)!important}.max-shop-item.equipped{border-color:#45d4c0!important;background:#124044!important}.max-shop-item .shop-icon{color:#75e7dc}.max-shop-note{color:#9bb7c9}
+@media(max-width:850px){.unified-shell .sidebar{width:min(310px,86vw)}.unified-content{padding:12px 12px 8px}.topbar{padding-inline:12px}.composer-wrap{padding-inline:10px}.max-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.top-actions{gap:6px}.release-version{font-size:10px}.unified-content{padding:8px}.composer-tools{flex-wrap:wrap}.composer-tool-actions{gap:5px}.max-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* V60 cosmetic visibility mappings */
+.max-avatar-figure[data-look="halo-ice"] #cosmetic-halo-ice,
+.max-avatar-figure[data-look="halo-solar"] #cosmetic-halo-solar,
+.max-avatar-figure[data-look="halo-emerald"] #cosmetic-halo-emerald,
+.max-avatar-figure[data-look="halo-rose"] #cosmetic-halo-rose,
+.max-avatar-figure[data-look="visor-gold"] #cosmetic-visor-gold,
+.max-avatar-figure[data-look="visor-ice"] #cosmetic-visor-ice,
+.max-avatar-figure[data-look="headset-neon"] #cosmetic-headset-neon,
+.max-avatar-figure[data-look="shell-carbon"] #cosmetic-shell-carbon,
+.max-avatar-figure[data-look="shell-crystal"] #cosmetic-shell-crystal,
+.max-avatar-figure[data-look="hair-crimson"] #cosmetic-hair-crimson,
+.max-avatar-figure[data-look="hair-mint"] #cosmetic-hair-mint,
+.max-avatar-figure[data-look="halo-rainbow"] #cosmetic-halo-rainbow,
+.max-avatar-figure[data-look="halo-starlight"] #cosmetic-halo-starlight{display:block}

@@ -1,0 +1,42 @@
+{
+  "name": "ahmed-ai",
+  "version": "60.1.0",
+  "private": true,
+  "scripts": {
+    "deploy": "node tools/deploy-v60.mjs",
+    "dev": "wrangler dev",
+    "test": "node tests-smoke.mjs && node tests-owner-hq.mjs && node tests-v21.mjs && node tests-v22.mjs && node tests-v23-repair.mjs && node tests-v24-companion.mjs && node tests-v25-origin.mjs && node tests-v25-runtime.mjs && node tests-v25-stream-errors.mjs && node tests-v26-orbit.mjs && node tests-v27-nova.mjs && node tests-v27-boss.mjs && node tests-v27-provider-order.mjs && node tests-v27-login-provider-fix.mjs && node tests-v27-command-center.mjs && node tests-v28-local-core.mjs && node tests-v29-intelligence.mjs && node tests-v31-hybrid-brain.mjs && node tests-v32-auto-hybrid.mjs && node tests-v35-company-studio.mjs && node tests-v36-office.mjs && node tests-v40-infinity.mjs && node tests-v40-deploy.mjs && node tests-v41-neon-genesis.mjs && node tests-v42-beast-mode.mjs && node tests-v50-omega.mjs && node tests-v51-omega-evolution.mjs && node tests-v51-1-forge-stream-recovery.mjs && node tests-v52-chat-transport-diagnostics.mjs && node tests-v53-creative-universe.mjs && node tests-v54-forge-quality.mjs && node tests-v55-media-production.mjs && node tests-v56-project-quality.mjs && node tests-v56-office-media.mjs && node tests-v56-media-quality.mjs && node tests-v56-forge-runtime.mjs && node tests-v57-local-engine.mjs && node tests-v57-bridge-compat.mjs && node tests-v58-deploy-orchestrator.mjs && node tests-v59-local-agent.mjs && node tests-v59-deploy-health.mjs && node tests-v60-genesis.mjs && node tests-v60-1-render-cloud.mjs",
+    "db:create": "wrangler d1 create ahmed-ai-db",
+    "db:migrate:local": "wrangler d1 execute ahmed-ai-db --local --file=./migrations/0001_initial.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0002_max_workspace.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0003_max_orchestra.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0004_owner_hq.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0005_feature_rollouts.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0006_final_expansion.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0007_user_profiles.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0008_v27_gemini_first.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0009_company_studio.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0010_v36_company_indexes.sql && wrangler d1 execute ahmed-ai-db --local --file=./migrations/0011_local_agent_relay.sql",
+    "db:migrate:remote": "wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0002_max_workspace.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0003_max_orchestra.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0004_owner_hq.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0005_feature_rollouts.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0006_final_expansion.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0007_user_profiles.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0008_v27_gemini_first.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0009_company_studio.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0010_v36_company_indexes.sql && wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0011_local_agent_relay.sql",
+    "db:migrate:profile:remote": "wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0007_user_profiles.sql",
+    "db:migrate:v27:remote": "wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0008_v27_gemini_first.sql",
+    "db:migrate:v27:local": "wrangler d1 execute ahmed-ai-db --local --file=./migrations/0008_v27_gemini_first.sql",
+    "db:migrate:v35:remote": "wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0009_company_studio.sql",
+    "db:migrate:v35:local": "wrangler d1 execute ahmed-ai-db --local --file=./migrations/0009_company_studio.sql",
+    "db:migrate:v36:local": "wrangler d1 execute ahmed-ai-db --local --file=./migrations/0010_v36_company_indexes.sql",
+    "db:migrate:v36:remote": "wrangler d1 execute ahmed-ai-db --remote --file=./migrations/0010_v36_company_indexes.sql",
+    "check:project": "node tools/verify-generated-project.mjs",
+    "local-engine": "node local-engine/server.mjs",
+    "local-agent": "node local-engine/local-agent.mjs",
+    "test:bridge": "node tests-v57-local-engine.mjs && node tests-v57-bridge-compat.mjs",
+    "deploy:worker-only": "wrangler deploy",
+    "db:migrate:v59:local": "wrangler d1 execute ahmed-ai-db --local --file=./migrations/0011_local_agent_relay.sql",
+    "db:migrate:v59:remote": "wrangler d1 execute ahmed-ai-db --remote --yes --file=./migrations/0011_local_agent_relay.sql",
+    "test:deploy": "node tests-smoke.mjs && node tests-owner-hq.mjs && node tests-v35-company-studio.mjs && node tests-v59-local-agent.mjs && node tests-v59-deploy-health.mjs && node tests-v60-genesis.mjs",
+    "test:render-cloud": "node tests-v60-1-render-cloud.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "wrangler": "^4.0.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0",
+    "three": "^0.188.0"
+  }
+}

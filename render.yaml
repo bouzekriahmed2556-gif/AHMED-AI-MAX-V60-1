@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ahmed-ai-max-cloud-runner
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: runner-service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: RUNNER_SHARED_SECRET
+        sync: false
+      - key: E2B_API_KEY
+        sync: false

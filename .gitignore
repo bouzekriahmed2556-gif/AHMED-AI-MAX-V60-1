@@ -1,0 +1,26 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+.ahmed-engine-tmp/
+local-engine/.state/
+*.local-engine-secret
+reports/playwright-*.png
+# Environment secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+BACKUP_V40/*.zip
+BACKUP_V41/*.zip

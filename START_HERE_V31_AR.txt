@@ -1,0 +1,13 @@
+AHMED AI MAX V31 — الدمج الحقيقي بين Google وNVIDIA
+
+1) فك ضغط الحزمة بالكامل.
+2) تأكد من وجود GEMINI_API_KEY وNVIDIA_API_KEY ضمن Cloudflare Worker ahmed-ai.
+3) لا تضع أي مفتاح API داخل الملفات أو ترسله في المحادثة.
+4) شغّل DEPLOY_V31.bat من مجلد V27BOSS.
+5) اكتب Y للموافقة بعد نجاح الاختبارات والتحقق من الحساب.
+6) فعّل «عقل Google + NVIDIA الهجين».
+7) اختبر «مرحبا»: NVIDIA يجيب مباشرة ولا يحدث بحث Google.
+8) اختبر سؤالاً معرفياً حديثاً: Google يسترجع المصادر ثم NVIDIA يصوغ الإجابة.
+
+لا يحتاج العقل الهجين إلى تشغيل Ollama. ملفات Ollama ومزوداتك الأخرى بقيت محفوظة.
+إذا ظهر خطأ NVIDIA_REQUIRED، أضف NVIDIA_API_KEY إلى Cloudflare Secrets وتأكد من تفعيل NVIDIA في لوحة المالك.

@@ -1,0 +1,43 @@
+{
+  "id": "/",
+  "name": "AHMED AI MAX V60 OMEGA GENESIS LOCAL AGENT",
+  "short_name": "AHMED AI MAX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070817",
+  "theme_color": "#070817",
+  "description": "AHMED AI MAX V60 OMEGA GENESIS LOCAL AGENT — AI workspace, game and app forge, creative production, searchable documents and local media tools",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "ar",
+  "dir": "rtl",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "prefer_related_applications": false,
+  "orientation": "any",
+  "categories": [
+    "productivity",
+    "utilities"
+  ]
+}

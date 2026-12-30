@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="google-adsense-account" content="ca-pub-7922852402689058">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050817"><meta name="description" content="AHMED AI MAX — unified multilingual intelligence workspace"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AHMED AI MAX"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-v27.css"><link rel="stylesheet" href="styles-command-center.css"><link rel="stylesheet" href="/styles-v40.css"><link rel="stylesheet" href="/styles-v41.css"><link rel="stylesheet" href="/styles-v42.css"><link rel="stylesheet" href="/styles-v50.css"><link rel="stylesheet" href="/styles-v54.css"><link rel="stylesheet" href="/styles-v55.css"><link rel="stylesheet" href="/styles-v57.css"><link rel="stylesheet" href="/styles-v60.css">
+<title>AHMED AI MAX V60 OMEGA GENESIS — AI WORKSPACE</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7922852402689058" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app-shell unified-shell" id="appShell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">A<span>✦</span></div><div><b>AHMED AI MAX</b><small>INFINITY INTELLIGENCE SYSTEM</small></div></div>
+    <button class="new-chat" id="newChat">＋ <span>محادثة جديدة</span></button>
+    <div class="nav-label">محادثاتك المحفوظة تلقائياً</div>
+    <input id="chatSearch" class="chat-search" placeholder="ابحث في محادثاتك…" aria-label="بحث في المحادثات">
+    <div id="conversationList" class="conversation-list"></div>
+    <div class="sidebar-bottom">
+      <div class="local-status"><span class="pulse"></span><div><b>ذاكرة محلية</b><small id="saveStatus">الحفظ التلقائي مفعّل</small></div></div>
+      <button class="nav-item" id="openSettings"><i>⚙</i><span>الإعدادات والاتصال</span></button>
+      <button class="nav-item" id="exportChat"><i>⇩</i><span>تصدير المحادثة</span></button>
+      <button class="nav-item" id="exportAll"><i>▣</i><span>نسخة احتياطية كاملة</span></button>
+      <button class="nav-item" id="importAll"><i>⇧</i><span>استيراد نسخة احتياطية</span></button>
+      <button class="nav-item" id="openProofbook"><i>◈</i><span>دفتر الإثبات ProofLoop</span></button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </aside>
+  <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="إغلاق القائمة" hidden></button>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" type="button" title="إظهار أو إخفاء القائمة" aria-label="إظهار أو إخفاء القائمة" aria-controls="sidebar" aria-expanded="false">☰</button><button class="workspace-panel-toggle" id="workspacePanelBtn" type="button" title="لوحة مساحة العمل" aria-label="فتح لوحة مساحة العمل" aria-controls="workspaceRail" aria-expanded="false">▤</button><div class="crumb" id="chatTitle">محادثة جديدة</div><div class="top-actions"><button class="icon-btn owner-launch" id="ownerHQButton" hidden>OWNER HQ</button><button class="icon-btn membership-launch" id="membershipButton" title="مركز الاشتراكات" aria-label="مركز الاشتراكات">✦ الاشتراكات</button><button class="icon-btn account-trigger" id="accountButton" title="الحساب والإعدادات" aria-label="الحساب والإعدادات">حسابي</button><button class="release-version" id="releaseNotesButton" type="button" aria-label="عرض الإصدار وسجل التغييرات">V60.1.0</button><button class="icon-btn pwa-install-button" id="pwaInstallButton" type="button" hidden>تثبيت التطبيق</button><span class="offline-pill"><span class="pulse"></span><span id="connectionLabel">جاهز للمحادثة</span></span><span class="live-brain-pill" title="NVIDIA للإجابة وGoogle Search لجلب المعلومات الحديثة">GOOGLE + NVIDIA · AUTO</span><select id="language" aria-label="Language" title="لغة الواجهة"><option value="ar">AR</option><option value="en">EN</option><option value="fr">FR</option></select><button class="icon-btn" id="regenerate" title="إعادة توليد آخر إجابة" aria-label="إعادة توليد آخر إجابة">↻</button><button class="icon-btn" id="deleteActive" title="حذف المحادثة الحالية" aria-label="حذف المحادثة الحالية">⌫</button><button class="icon-btn" id="settingsTop" title="الإعدادات" aria-label="الإعدادات">⚙</button></div></header>
+    <nav class="mobile-quickbar" id="mobileQuickbar" aria-label="اختصارات الهاتف">
+      <button type="button" id="mobileChatsBtn"><span aria-hidden="true">☰</span><b>المحادثات</b></button>
+      <button type="button" id="mobileWorkspaceBtn"><span aria-hidden="true">▤</span><b>القدرات</b></button>
+      <button type="button" id="mobileVoiceBtn" aria-pressed="true"><span aria-hidden="true">🔊</span><b>صوت MAX</b></button>
+      <button type="button" id="mobileSettingsBtn"><span aria-hidden="true">⚙</span><b>الإعدادات</b></button><button type="button" id="mobileMembershipBtn"><span aria-hidden="true">✦</span><b>الاشتراك</b></button>
+      <button type="button" id="mobileOwnerBtn" hidden><span aria-hidden="true">◆</span><b>OWNER</b></button>
+    </nav>
+        <div class="workspace-main-grid" id="workspaceMainGrid">
+    <section class="unified-content" id="unifiedContent">
+      <div class="welcome-panel" id="welcomePanel">
+        <div class="welcome-orb robot-orb" aria-hidden="true">
+          <span class="robot-halo"></span>
+          <svg viewBox="0 0 160 150" role="presentation" focusable="false">
+            <defs><linearGradient id="robotHead" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8edff"/><stop offset=".48" stop-color="#318fdc"/><stop offset="1" stop-color="#123c86"/></linearGradient><linearGradient id="robotBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5f8ff"/><stop offset=".5" stop-color="#78c9f5"/><stop offset="1" stop-color="#245eaa"/></linearGradient></defs>
+            <path d="M36 103Q23 108 20 137M124 103Q138 108 141 137" fill="none" stroke="#56c9ff" stroke-width="13" stroke-linecap="round"/>
+            <path d="M43 105Q80 88 117 105L132 148H28Z" fill="url(#robotBody)" stroke="#b4edff" stroke-width="2"/>
+            <path d="M80 14V7" stroke="#a7eaff" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="5" r="5" fill="#e6fbff"/>
+            <rect x="27" y="28" width="106" height="79" rx="29" fill="url(#robotHead)" stroke="#c5f2ff" stroke-width="3"/>
+            <path d="M27 51H18V82H27M133 51H142V82H133" fill="none" stroke="#6edcff" stroke-width="7" stroke-linecap="round"/>
+            <rect x="42" y="43" width="76" height="48" rx="18" fill="#071b3a" stroke="#8be7ff" stroke-opacity=".65" stroke-width="2"/>
+            <g class="robot-eyes" fill="#55e4ff"><ellipse cx="62" cy="65" rx="6" ry="8"/><ellipse cx="98" cy="65" rx="6" ry="8"/></g>
+            <path d="M69 78Q80 88 91 78" fill="none" stroke="#baf7ff" stroke-width="3" stroke-linecap="round"/>
+            <g class="robot-wave-arm"><path d="M125 112Q143 107 145 87" fill="none" stroke="#7ad7ff" stroke-width="10" stroke-linecap="round"/><circle cx="145" cy="80" r="9" fill="#d8f7ff" stroke="#64c9f7" stroke-width="3"/><path d="M143 70L139 61M149 69L153 60" stroke="#d8f7ff" stroke-width="4" stroke-linecap="round"/></g>
+            <path d="M64 119Q80 130 96 119" fill="none" stroke="#e3f9ff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+          </svg>
+          <span class="robot-greeting" id="robotGreeting">مرحباً!</span>
+        </div><div class="eyebrow">BEAST MODE · UNIFIED AI WORKSPACE</div>
+        <h1 id="welcomeGreeting">مرحباً بك! كيف أساعدك اليوم؟</h1>
+        <p id="welcomeSubtitle">مساحة واحدة تجمع الإجابات والبحث والتحليل والإبداع والتنفيذ، وتختار طريقة العمل المناسبة لسؤالك.</p>
+        <div class="welcome-name-prompt" id="welcomeNamePrompt" hidden><div><b>كيف تحب أن أناديك؟</b><small>سأحفظ اسمك في حسابك وأرحّب بك به في زياراتك القادمة.</small></div><div class="welcome-name-actions"><input id="welcomeNameInput" maxlength="32" autocomplete="nickname" placeholder="اسمك الذي تفضله"><button type="button" id="saveWelcomeName">حفظ الاسم</button><button type="button" class="name-skip" id="skipWelcomeName">لاحقاً</button></div></div>
+        <div class="v41-capability-heading"><span>BEAST WORK MODES</span><small>عقول متخصصة وأدوات إنتاج متصلة في مساحة واحدة</small></div>
+        <div class="capability-grid v41-capability-grid">
+          <button class="capability" data-mode-prompt="research" data-prompt="ابحث في المصادر المفتوحة عن أحدث المعلومات والأدلة حول: "><b>⌕ MAX RESEARCH</b><small>بحث وتحليل معلومات موثوقة</small></button>
+          <button class="capability" data-mode-prompt="code" data-prompt="حلل المطلوب ثم اكتب حلاً برمجياً كاملاً مع اختبارات وخطوات تشغيل: "><b>⌘ MAX CODE LAB</b><small>برمجة وتصحيح وتجارب Python</small></button>
+          <button class="capability" data-mode-prompt="team" data-prompt="حلل هذا الموضوع عبر العقول المتخصصة، وادمج البحث والهندسة والتحليل والمراجعة: "><b>✧ MAX AGENT TEAM</b><small>مسارات متوازية وتقرير موحّد</small></button>
+          <button class="capability" data-mode-prompt="autopilot" data-prompt="نفّذ هذه المهمة على مراحل: ضع خطة، أنتج الملفات المطلوبة، افحص النتائج، ثم سلّم المخرجات الفعلية: "><b>🚀 MAX AUTOPILOT</b><small>من التخطيط إلى التسليم</small></button>
+          <button class="capability verify-capability" data-mode-prompt="verify" data-prompt="راجع هذا الحل مراجعة صارمة: افحص المنطق والحسابات والتناقضات والأدلة، ثم صحح الإجابة: "><b>✓ MAX VERIFY</b><small>تدقيق ومراجعة مستقلة عند توفرها</small></button>
+          <button class="capability proof-capability" data-mode-prompt="proof" data-prompt="حوّل هذا الادعاء أو القرار إلى خطة إثبات قابلة للاختبار مع معيار نجاح وفشل: "><b>◈ MAX PROOFLOOP</b><small>اختبار الادعاءات وتوثيق النتائج</small></button>
+        </div>
+      </div>
+      <div id="chatLog" class="unified-chat-log" aria-live="polite"></div>
+    </section>
+    <aside class="max-companion" id="maxCompanion" data-mood="idle" data-mouth="closed" aria-label="مرافق AHMED AI MAX">
+      <header class="core-panel-header">
+        <div class="core-brand-mark" aria-hidden="true"><span>✦</span></div>
+        <div class="core-heading-copy"><small>OMEGA FACTORY · V56</small><b>MAX INTELLIGENCE CORE</b></div>
+        <span class="core-version">LIVE</span>
+      </header>
+      <div class="core-orbit-label" aria-hidden="true"><span></span> CENTRAL AI NODE <span></span></div>
+      <button class="max-companion-button" id="robotCompanionButton" type="button" aria-label="إعادة تحية MAX وتشغيل صوته">
+        
+        <svg class="max-avatar-figure" viewBox="0 0 300 430" role="img" aria-label="روبوت MAX الودود المتفاعل ثنائي الأبعاد" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="maxShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fdff"/><stop offset=".22" stop-color="#9feaff"/><stop offset=".56" stop-color="#4e9cff"/><stop offset="1" stop-color="#342b9e"/></linearGradient>
+  <linearGradient id="maxDarkShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fe0ff"/><stop offset=".5" stop-color="#235dc2"/><stop offset="1" stop-color="#101b59"/></linearGradient>
+  <linearGradient id="maxFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b1d50"/><stop offset="1" stop-color="#050d2b"/></linearGradient>
+  <linearGradient id="maxChest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7fbff"/><stop offset=".28" stop-color="#8cdfff"/><stop offset=".72" stop-color="#376fe2"/><stop offset="1" stop-color="#18256c"/></linearGradient>
+  <radialGradient id="maxCore"><stop stop-color="#fff"/><stop offset=".3" stop-color="#b8faff"/><stop offset=".7" stop-color="#36cfff"/><stop offset="1" stop-color="#1669dd"/></radialGradient>
+  <filter id="maxGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <ellipse cx="150" cy="392" rx="91" ry="15" fill="#1a8eff" opacity=".13"/>
+ <ellipse cx="150" cy="380" rx="82" ry="13" fill="none" stroke="#49d5ff" stroke-width="3" opacity=".38"/>
+ <ellipse cx="150" cy="380" rx="61" ry="9" fill="none" stroke="#9a7cff" stroke-width="2" opacity=".42"/>
+ <path d="M83 250Q49 253 42 288L32 337Q29 354 48 360L72 359Q88 355 91 337L108 292Z" fill="url(#maxShell)" stroke="#bcefff" stroke-width="4"/>
+ <path d="M217 250Q251 253 258 288L268 337Q271 354 252 360L228 359Q212 355 209 337L192 292Z" fill="url(#maxDarkShell)" stroke="#91e6ff" stroke-width="4"/>
+ <path data-robot-hit="chest" tabindex="0" role="button" aria-label="المس صدر MAX" d="M91 242Q150 219 209 242L231 339Q231 365 202 371H98Q69 365 69 339Z" fill="url(#maxChest)" stroke="#d2f7ff" stroke-width="5"/>
+ <path d="M110 263Q150 248 190 263L201 328Q150 348 99 328Z" fill="#091c4b" stroke="#7adfff" stroke-width="3"/>
+ <circle cx="150" cy="303" r="24" fill="url(#maxCore)" filter="url(#maxGlow)"/><circle cx="150" cy="303" r="9" fill="#f4ffff"/>
+ <path d="M112 345Q150 358 188 345" fill="none" stroke="#c8f8ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+ <g class="avatar-arm avatar-arm-left" data-robot-hit="left-arm" tabindex="0" role="button" aria-label="المس ذراع MAX اليسرى"><path d="M84 253Q57 271 53 310" fill="none" stroke="url(#maxShell)" stroke-width="25" stroke-linecap="round"/><circle cx="53" cy="316" r="17" fill="url(#maxDarkShell)" stroke="#b8f2ff" stroke-width="4"/><path d="M45 330L35 345M55 332L53 350M65 328L75 343" fill="none" stroke="#c7f7ff" stroke-width="7" stroke-linecap="round"/></g>
+ <g class="avatar-arm avatar-arm-right" data-robot-hit="right-arm" tabindex="0" role="button" aria-label="المس ذراع MAX اليمنى"><path d="M216 253Q243 271 247 310" fill="none" stroke="url(#maxShell)" stroke-width="25" stroke-linecap="round"/><circle cx="247" cy="316" r="17" fill="url(#maxDarkShell)" stroke="#b8f2ff" stroke-width="4"/><path d="M239 330L229 345M249 332L247 350M259 328L269 343" fill="none" stroke="#c7f7ff" stroke-width="7" stroke-linecap="round"/></g>
+ <path d="M132 222V207H168V222" fill="url(#maxDarkShell)" stroke="#b4efff" stroke-width="4"/>
+ <g class="avatar-head" data-robot-hit="head" tabindex="0" role="button" aria-label="المس رأس MAX">
+  <path d="M150 59V39" stroke="#a4efff" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="29" r="12" fill="#e4fcff" stroke="#58d4ff" stroke-width="4" filter="url(#maxGlow)"/>
+  <path d="M77 90Q82 56 119 54H181Q218 56 223 90L232 153Q234 202 190 216H110Q66 202 68 153Z" fill="url(#maxShell)" stroke="#e1fbff" stroke-width="5"/>
+  <path d="M68 105Q47 94 43 120V151Q48 171 71 165M232 105Q253 94 257 120V151Q252 171 229 165" fill="none" stroke="url(#maxDarkShell)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="43" cy="137" r="8" fill="#92e8ff"/><circle cx="257" cy="137" r="8" fill="#92e8ff"/>
+  <path d="M94 76Q150 57 206 76" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+  <rect x="89" y="96" width="122" height="83" rx="29" fill="url(#maxFace)" stroke="#69dfff" stroke-width="4"/>
+  <path d="M105 108Q150 91 195 108" fill="none" stroke="#c8f7ff" stroke-opacity=".3" stroke-width="3"/>
+  <g class="avatar-eye"><ellipse cx="122" cy="132" rx="9" ry="13" fill="#5ceeff" filter="url(#maxGlow)"/><ellipse cx="178" cy="132" rx="9" ry="13" fill="#5ceeff" filter="url(#maxGlow)"/><circle cx="119" cy="127" r="3.5" fill="#fff"/><circle cx="175" cy="127" r="3.5" fill="#fff"/></g>
+  <path class="avatar-mouth-line" d="M131 157Q150 171 169 157" fill="none" stroke="#c6faff" stroke-width="4" stroke-linecap="round"/>
+  <ellipse class="avatar-mouth-open" cx="150" cy="160" rx="9" ry="4" fill="#43d8ff" stroke="#e5fdff" stroke-width="2" opacity="0"/>
+  <path d="M94 192Q150 209 206 192" fill="none" stroke="#ecfdff" stroke-width="3" opacity=".45"/>
+  <circle cx="80" cy="134" r="4" fill="#a985ff"/><circle cx="220" cy="134" r="4" fill="#a985ff"/>
+ </g>
+ <g id="maxCosmetics" pointer-events="none">
+  <g id="cosmetic-crown" class="cosmetic-layer"><path d="M103 77L112 43L135 65L150 35L166 65L190 43L198 79Z" fill="#f4c65b" stroke="#fff0b0" stroke-width="4"/><circle cx="150" cy="51" r="6" fill="#8c6cff"/></g>
+  <g id="cosmetic-headphones" class="cosmetic-layer"><path d="M65 126Q65 70 150 68Q235 70 235 126" fill="none" stroke="#9c7cff" stroke-width="12" stroke-linecap="round"/><rect x="53" y="118" width="22" height="48" rx="10" fill="#263e9d" stroke="#9deaff" stroke-width="4"/><rect x="225" y="118" width="22" height="48" rx="10" fill="#263e9d" stroke="#9deaff" stroke-width="4"/></g>
+  <g id="cosmetic-visor" class="cosmetic-layer"><path d="M91 120Q150 99 209 120L204 151Q150 171 96 151Z" fill="#17255b" fill-opacity=".92" stroke="#a7f4ff" stroke-width="4"/><path d="M105 129L139 121M161 121L195 129" stroke="#6ee8ff" stroke-width="4" stroke-linecap="round"/></g>
+  <g id="cosmetic-blue-hair" class="cosmetic-layer"><path d="M82 112Q74 55 126 53Q150 20 179 52Q224 51 219 112L205 91Q181 72 154 78Q122 69 96 96Z" fill="#277dff" stroke="#9deaff" stroke-width="4"/></g>
+  <g id="cosmetic-silver-hair" class="cosmetic-layer"><path d="M82 112Q74 55 126 53Q150 20 179 52Q224 51 219 112L205 91Q181 72 154 78Q122 69 96 96Z" fill="#dcecff" stroke="#ffffff" stroke-width="4"/></g>
+  <g id="cosmetic-gold-shell" class="cosmetic-layer"><path d="M91 242Q150 219 209 242L231 339Q231 365 202 371H98Q69 365 69 339Z" fill="none" stroke="#ffd36c" stroke-width="8"/><path d="M110 263Q150 248 190 263L201 328Q150 348 99 328Z" fill="none" stroke="#ffdf8c" stroke-width="5"/></g>
+  <g id="cosmetic-royal-shell" class="cosmetic-layer"><path d="M91 242Q150 219 209 242L231 339Q231 365 202 371H98Q69 365 69 339Z" fill="none" stroke="#bd8cff" stroke-width="8"/><path d="M110 263Q150 248 190 263L201 328Q150 348 99 328Z" fill="none" stroke="#8a7dff" stroke-width="5"/></g>
+  <g id="cosmetic-halo-violet" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#a879ff" stroke-width="4" opacity=".72" filter="url(#maxGlow)"/></g>
+  <g id="cosmetic-halo-cyan" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#62eaff" stroke-width="4" opacity=".72" filter="url(#maxGlow)"/></g>
+  <g id="cosmetic-halo-ice" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#a9efff" stroke-width="5" opacity=".82" filter="url(#maxGlow)"/></g>
+  <g id="cosmetic-halo-solar" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#ffc66d" stroke-width="5" opacity=".82" filter="url(#maxGlow)"/></g>
+  <g id="cosmetic-halo-emerald" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#55e5ae" stroke-width="5" opacity=".82" filter="url(#maxGlow)"/></g>
+  <g id="cosmetic-halo-rose" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#ff82b2" stroke-width="5" opacity=".82" filter="url(#maxGlow)"/></g>
+  <g id="cosmetic-visor-gold" class="cosmetic-layer"><path d="M91 120Q150 99 209 120L204 151Q150 171 96 151Z" fill="#49321a" fill-opacity=".94" stroke="#ffd477" stroke-width="5"/></g>
+  <g id="cosmetic-visor-ice" class="cosmetic-layer"><path d="M91 120Q150 99 209 120L204 151Q150 171 96 151Z" fill="#163a52" fill-opacity=".94" stroke="#a9efff" stroke-width="5"/></g>
+  <g id="cosmetic-headset-neon" class="cosmetic-layer"><path d="M65 126Q65 70 150 68Q235 70 235 126" fill="none" stroke="#48e8d6" stroke-width="14" stroke-linecap="round"/><rect x="53" y="118" width="22" height="48" rx="10" fill="#145b70" stroke="#a8fff5" stroke-width="4"/><rect x="225" y="118" width="22" height="48" rx="10" fill="#145b70" stroke="#a8fff5" stroke-width="4"/></g>
+  <g id="cosmetic-shell-carbon" class="cosmetic-layer"><path d="M91 242Q150 219 209 242L231 339Q231 365 202 371H98Q69 365 69 339Z" fill="none" stroke="#8299aa" stroke-width="9" stroke-dasharray="8 5"/></g>
+  <g id="cosmetic-shell-crystal" class="cosmetic-layer"><path d="M91 242Q150 219 209 242L231 339Q231 365 202 371H98Q69 365 69 339Z" fill="none" stroke="#a8f2ff" stroke-width="9"/><path d="M110 263Q150 248 190 263L201 328Q150 348 99 328Z" fill="none" stroke="#e0ffff" stroke-width="4"/></g>
+  <g id="cosmetic-hair-crimson" class="cosmetic-layer"><path d="M82 112Q74 55 126 53Q150 20 179 52Q224 51 219 112L205 91Q181 72 154 78Q122 69 96 96Z" fill="#c52d68" stroke="#ff9fc5" stroke-width="4"/></g>
+  <g id="cosmetic-hair-mint" class="cosmetic-layer"><path d="M82 112Q74 55 126 53Q150 20 179 52Q224 51 219 112L205 91Q181 72 154 78Q122 69 96 96Z" fill="#38c9a0" stroke="#b2ffdf" stroke-width="4"/></g>
+  <g id="cosmetic-halo-rainbow" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#a68cff" stroke-width="7" opacity=".85" filter="url(#maxGlow)"/><ellipse cx="150" cy="180" rx="108" ry="163" fill="none" stroke="#65e6d7" stroke-width="3" opacity=".8"/></g>
+  <g id="cosmetic-halo-starlight" class="cosmetic-layer"><ellipse cx="150" cy="180" rx="116" ry="171" fill="none" stroke="#d8e8ff" stroke-width="5" stroke-dasharray="3 12" opacity=".9" filter="url(#maxGlow)"/></g>
+ </g>
+<rect data-robot-hit="legs" tabindex="0" role="button" aria-label="المس ساقي MAX" x="92" y="350" width="116" height="38" rx="16" fill="transparent" pointer-events="all"/>
+</svg>
+      </button>
+      <button class="robot-audio-unlock" id="robotAudioUnlockBtn" type="button" hidden>اضغط لتفعيل صوت MAX</button>
+      <span id="robotStatusLine" class="core-status-line">جاهز لمساعدتك</span><span id="robotVoiceState" hidden></span><div class="robot-bubble" id="robotBubble" hidden></div>
+      <section class="max-atelier" id="maxAtelier" aria-label="متجر MAX">
+        <header><div><small>MAX ATELIER</small><h3>مظهر MAX</h3></div><button type="button" id="maxShopToggle" aria-expanded="false">المتجر ✦</button></header>
+        <div class="max-shop-grid" id="maxShopGrid" hidden></div>
+        <p class="max-shop-note" id="maxShopNote">جميع عناصر MAX Atelier مجانية ومتاحة لكل الحسابات دون اشتراك أو دفع.</p>
+      </section>
+    </aside>
+    </div>
+    <section class="composer-wrap">
+      <div id="attachmentList" class="attachment-list"></div><div class="composer-box"><textarea id="chatInput" rows="1" placeholder="اكتب أي شيء تريد من AHMED AI... (Enter للإرسال، Shift+Enter لسطر جديد)"></textarea><div class="composer-tools">
+        <div class="composer-options">
+          <span class="live-search-indicator" title="يبحث Google تلقائياً للأسئلة التي تحتاج معلومات أو تحققاً حديثاً">🌐 Google Live تلقائي · MAX Build يفهم طلب إنشاء التطبيقات والمواقع والألعاب</span>
+          <label class="attach-button" for="fileInput"><span aria-hidden="true">＋</span> ملف / صورة</label>
+          <input id="fileInput" type="file" multiple accept=".txt,.md,.markdown,.json,.csv,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.html,.css,.xml,.yaml,.yml,.toml,.sql,.sh,.java,.c,.cpp,.h,.go,.rs,.php,.rb,.log,.pdf,.docx,.xlsx,.xls,.pptx,image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <div class="composer-tool-actions" aria-label="أدوات المحادثة">
+          <button class="tool-button tool-mic" id="micButton" type="button" title="إدخال صوتي" aria-label="إدخال صوتي" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg></button>
+          <button class="tool-button" id="speakLast" type="button" title="قراءة آخر إجابة" aria-label="قراءة آخر إجابة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11"/></svg></button>
+          <button class="tool-button" id="generateImage" type="button" title="استوديو إنشاء الصور" aria-label="استوديو إنشاء الصور"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-4 5 6M17 3v4m-2-2h4"/></svg></button>
+          <button class="tool-button document-tool-button" id="openDocumentStudio" type="button" title="MAX Document Factory" aria-label="استوديو المستندات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4.2 4.2V21H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg></button>
+          <button class="tool-button" id="runCode" type="button" title="مختبر Python المعزول" aria-label="مختبر Python المعزول"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></svg></button>
+        </div>
+        <span id="autosaveHint" class="autosave-hint">يحفظ تلقائياً</span>
+        <button class="send-button" id="sendChat">إرسال ↑</button>
+      </div></div>
+      <div class="mode-selector" id="modeSelector">
+        <div class="mode-selector-bar">
+          <button class="mode-trigger" id="modeMenuToggle" type="button" aria-expanded="false" aria-controls="modeMenu">
+            <span class="mode-trigger-icon" aria-hidden="true">✦</span>
+            <span class="mode-trigger-copy"><b id="modeCurrentLabel">التوجيه الذكي</b><small id="modeCurrentDescription">يختار طريقة العمل تلقائياً</small></span>
+            <span class="capability-count"><i></i> 20 قدرة متاحة</span><span class="mode-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="smart-routing-status"><span class="routing-pulse"></span><span id="smartModeHint" aria-live="polite">اكتب طلبك وسأقترح أنسب طريقة لمعالجته</span></div>
+        </div>
+        <div class="mode-menu" id="modeMenu" role="group" aria-label="اختر طريقة العمل" hidden>
+          <button type="button" class="mode-option active" data-mode="auto"><span class="mode-option-icon">✦</span><span><b>تلقائي ذكي</b><small>اختيار تلقائي حسب السؤال</small></span></button>
+          <button type="button" class="mode-option" data-mode="research"><span class="mode-option-icon">⌕</span><span><b>بحث وتحقق</b><small>مصادر ومعلومات حديثة</small></span></button>
+          <button type="button" class="mode-option" data-mode="hypotheses"><span class="mode-option-icon">⚗</span><span><b>فرضيات وتجارب</b><small>أفكار قابلة للاختبار</small></span></button>
+          <button type="button" class="mode-option" data-mode="scenarios"><span class="mode-option-icon">◷</span><span><b>سيناريوهات</b><small>احتمالات ومخاطر</small></span></button>
+          <button type="button" class="mode-option" data-mode="plan"><span class="mode-option-icon">▤</span><span><b>خطة ومهمة</b><small>مراحل ومخرجات</small></span></button>
+          <button type="button" class="mode-option" data-mode="critique"><span class="mode-option-icon">◎</span><span><b>نقد وتحليل</b><small>كشف الثغرات والتحسين</small></span></button>
+          <button type="button" class="mode-option" data-mode="team"><span class="mode-option-icon">✧</span><span><b>MAX Team · 4</b><small>ثلاث وجهات نظر ودمج</small></span></button>
+          <button type="button" class="mode-option" data-mode="autopilot"><span class="mode-option-icon">↗</span><span><b>Autopilot · 3</b><small>تخطيط وإنشاء ومراجعة</small></span></button>
+          <button type="button" class="mode-option mission-chip" data-mode="mission"><span class="mode-option-icon">⌘</span><span><b>MAX Mission · 4</b><small>تنفيذ Python معزول</small></span></button>
+          <button type="button" class="mode-option" data-mode="code"><span class="mode-option-icon">{ }</span><span><b>برمجة</b><small>كتابة وتصحيح الكود</small></span></button>
+          <button type="button" class="mode-option" data-mode="compare"><span class="mode-option-icon">⇄</span><span><b>مقارنة</b><small>معايير ومفاضلة عادلة</small></span></button>
+          <button type="button" class="mode-option" data-mode="creative"><span class="mode-option-icon">✺</span><span><b>إبداع وعصف ذهني</b><small>أفكار ومحتوى أصلي</small></span></button>
+          <button type="button" class="mode-option" data-mode="explain"><span class="mode-option-icon">◉</span><span><b>تعليم وشرح</b><small>خطوات وأمثلة</small></span></button>
+          <button type="button" class="mode-option" data-mode="proof"><span class="mode-option-icon">◈</span><span><b>ProofLoop</b><small>تحويل الادعاء إلى اختبار</small></span></button>
+          <button type="button" class="mode-option" data-mode="verify"><span class="mode-option-icon">✓</span><span><b>MAX Verify · 2</b><small>مراجعة ثانية صارمة</small></span></button>
+          <button type="button" class="mode-option" data-mode="debate"><span class="mode-option-icon">⚖</span><span><b>MAX Debate · 4</b><small>حجج مؤيدة ومعارضة ثم تحكيم</small></span></button>
+          <button type="button" class="mode-option" data-mode="simulation"><span class="mode-option-icon">◉</span><span><b>MAX Simulation Lab</b><small>افتراضات وحساسية وسيناريوهات</small></span></button>
+          <button type="button" class="mode-option" data-mode="learn"><span class="mode-option-icon">✎</span><span><b>MAX Personal Tutor</b><small>تعليم تدريجي واختبارات قصيرة</small></span></button>
+          <button type="button" class="mode-option" data-mode="translate"><span class="mode-option-icon">⇄</span><span><b>MAX Live Lingua</b><small>ترجمة تحافظ على السياق والتنسيق</small></span></button>
+          <button type="button" class="mode-option" data-mode="evidence"><span class="mode-option-icon">⌕</span><span><b>MAX Evidence Map</b><small>ادعاءات وأدلة ومصادر وحدود</small></span></button>
+        </div>
+      </div>
+      <div class="composer-foot">يعتمد AHMED AI MAX على NVIDIA لإنشاء الإجابات وتنفيذ مهام Game Studio وApp Forge، ويستخدم Google Search لجلب المعلومات الحديثة؛ طبقة Google Search Grounding الحالية تستخدم واجهة Google للبحث فقط ولا تجعل Gemini مزوّداً للإجابة. قد تخضع الخطط المجانية لحدود المزود. MAX Team وAutopilot يستهلكان وحدات إضافية. حد المرفق 8MB، وإجمالي الصور 10MB. <a href="/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> · <a href="/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a></div>
+    </section>
+    
+  </main>
+  <aside class="workspace-rail" id="workspaceRail" aria-label="لوحة مساحة العمل">
+    <header class="rail-header"><div><small>AHMED AI MAX</small><b>مساحة العمل</b></div><span class="rail-live"><i></i> V56 OMEGA</span><button class="rail-close" id="closeWorkspaceRail" type="button" aria-label="إغلاق اللوحة">✕</button></header>
+    <section class="rail-card rail-account-card" aria-labelledby="railAccountTitle">
+      <div class="rail-card-heading"><b id="railAccountTitle">خطة حسابك</b><button type="button" id="railOpenAccount">إدارة</button></div>
+      <div class="rail-plan-row"><span class="rail-plan-icon">✦</span><div><b id="railPlanName">Free</b><small id="railPlanStatus">مساحة عملك جاهزة</small></div></div>
+      <div class="rail-usage-head"><span>الاستخدام اليومي</span><b id="railUsageValue">—</b></div>
+      <div class="rail-progress" role="progressbar" aria-label="استهلاك الحصة اليومية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="railUsageProgress"><span id="railUsageBar"></span></div>
+      <small class="rail-footnote" id="railUsageNote">سيتم عرض الاستهلاك بعد تحميل بيانات الحساب.</small>
+    </section>
+    <section class="rail-card" aria-labelledby="railToolsTitle">
+      <div class="rail-card-heading"><b id="railToolsTitle">قدرات AHMED AI</b><span>اختصارات</span></div>
+      <div class="rail-tool-grid">
+        <button class="rail-tool" type="button" data-mode-prompt="research" data-prompt="ابحث في المصادر المفتوحة عن أحدث المعلومات حول "><span class="rail-tool-icon">⌕</span><b>بحث ذكي</b><small>مصادر ومراجع</small></button>
+        <button class="rail-tool" type="button" data-mode-prompt="team" data-prompt="حلل هذا الموضوع من وجهات نظر متخصصة متكاملة: "><span class="rail-tool-icon">✧</span><b>MAX Team</b><small>فريق متخصص</small></button>
+        <button class="rail-tool" type="button" data-mode-prompt="autopilot" data-prompt="نفّذ هذه المهمة على مراحل مع التخطيط والإنشاء والمراجعة: "><span class="rail-tool-icon">↗</span><b>Autopilot</b><small>سير عمل متعدد</small></button>
+        <button class="rail-tool" type="button" data-mode-prompt="verify" data-prompt="راجع هذه الإجابة أو الفكرة مراجعة صارمة وتحقق من منطقها وأدلتها: "><span class="rail-tool-icon">✓</span><b>MAX Verify</b><small>مراجعة ثانية</small></button>
+        <button class="rail-tool" type="button" data-mode-prompt="proof" data-prompt="حوّل هذا الادعاء إلى اختبار قابل للتحقق مع أدلة نجاح وفشل: "><span class="rail-tool-icon">◈</span><b>ProofLoop</b><small>اختبار الادعاءات</small></button>
+        <button class="rail-tool" type="button" data-mode-prompt="explain" data-prompt="علّمني هذا الموضوع خطوة بخطوة. ابدأ بتحديد مستواي المفترض، ثم اشرح بمثال وتمرين قصير واختبر فهمي: "><span class="rail-tool-icon">✎</span><b>MAX Learn</b><small>تعليم تدريجي وتمارين</small></button>
+        <button class="rail-tool" type="button" data-mode-prompt="team" data-prompt="أدر مناظرة منظّمة حول الموضوع التالي: اعرض أقوى الحجج المؤيدة والمعارضة، اختبر الأدلة والافتراضات، ثم قدّم خلاصة متوازنة: "><span class="rail-tool-icon">⚖</span><b>MAX Debate / Council</b><small>وجهات نظر متعددة عبر MAX Team</small></button>
+        <button class="rail-tool" type="button" data-mode-prompt="auto" data-prompt="ترجم النص التالي ترجمة دقيقة وطبيعية إلى اللغة التي أحددها. حافظ على المعنى والنبرة والمصطلحات، واشرح أي تعبير ملتبس: "><span class="rail-tool-icon">文</span><b>MAX Translate</b><small>ترجمة واعية بالسياق</small></button>
+        <button class="rail-tool document-studio-launch" type="button" id="openDocumentStudioRail"><span class="rail-tool-icon">▤</span><b>MAX Document Factory</b><small>PDF · Word · Excel · PowerPoint</small></button>
+        <button class="rail-tool app-forge-launch" type="button" id="openAppForge"><span class="rail-tool-icon">⌘</span><b>MAX APP FORGE PRO</b><small>مشاريع منظمة وفحص ملفات ومعاينة</small></button>
+        <button class="rail-tool creative-universe-launch" type="button" id="openCreativeStudio"><span class="rail-tool-icon">🎬</span><b>MAX CREATIVE UNIVERSE</b><small>أفلام · مسلسلات · فيديو · تصميم · 3D</small></button>
+        <button class="rail-tool game-studio-launch" type="button" id="openGameStudio"><span class="rail-tool-icon">🎮</span><b>MAX GAME STUDIO</b><small>HTML5 · Three.js · Phaser · Godot · Unity</small></button>
+        <button class="rail-tool company-studio-launch" type="button" id="openCompanyStudio"><span class="rail-tool-icon">▦</span><b>MAX Company Studio</b><small>لوحة المشاريع والمهام والمؤشرات</small></button>
+        <button class="rail-tool" type="button" id="railOpenSettings"><span class="rail-tool-icon">⚙</span><b>الإعدادات</b><small>الحساب والاتصال</small></button>
+      </div>
+    </section>
+    <section class="rail-card rail-recent-card" aria-labelledby="railRecentTitle">
+      <div class="rail-card-heading"><b id="railRecentTitle">المحادثات الأخيرة</b><button type="button" id="railNewChat">محادثة جديدة +</button></div>
+      <div id="railRecentChats" class="rail-recent-list"><small class="rail-empty">ستظهر محادثاتك هنا.</small></div>
+    </section>
+    <section class="rail-note-card"><span>◉</span><div><b>الخصوصية أولاً</b><small>الحفظ المحلي والمزامنة السحابية مرتبطان بحسابك وإعدادات الخدمة.</small></div></section>
+  </aside>
+  <button id="workspaceRailBackdrop" class="workspace-rail-backdrop" type="button" aria-label="إغلاق لوحة مساحة العمل" hidden></button>
+</div>
+<div class="settings-overlay" id="settingsOverlay" hidden><div class="settings-dialog"><div class="settings-head"><b>الحساب والاشتراك والإعدادات</b><button id="closeSettings" class="icon-btn">✕</button></div>
+<div class="account-summary"><div><b id="accountEmail">—</b><small id="accountRole" hidden>مؤسس ومالك AHMED AI MAX</small><small id="accountPlan">الخطة المجانية</small></div><button class="btn secondary" id="logoutButton">تسجيل الخروج</button></div><button class="settings-membership-link" id="settingsMembershipOpen" type="button">✦ فتح مركز الاشتراكات والخطط</button><div class="profile-name-card" id="profileNameCard"><div><b>اسمك في AHMED AI MAX</b><small>يظهر في التحية، ويُحفظ في ملف حسابك حتى تتذكره المنصة عند عودتك.</small></div><div class="profile-name-fields"><input class="input" id="displayNameInput" maxlength="32" autocomplete="nickname" placeholder="الاسم الذي تفضله"><button class="btn" id="saveDisplayName" type="button">حفظ الاسم</button></div></div>
+<section class="robot-settings-card" aria-labelledby="robotSettingsTitle">
+  <div class="robot-settings-heading"><div><b id="robotSettingsTitle">شخصية MAX الصوتية</b><small>إعدادات الروبوت على هذا الجهاز. يمكنك إيقاف الصوت أو الفكاهة متى شئت.</small></div><button type="button" class="robot-test-button" id="robotTestVoice">تجربة الصوت</button></div>
+  <label class="robot-setting-row"><span><b>الروبوت يتفاعل بالصوت</b><small>تعليق صوتي قصير بعد اكتمال الإجابة.</small></span><input id="robotAutoSpeakToggle" type="checkbox" checked></label>
+  <label class="robot-setting-row"><span><b>ترحيب صوتي عند الدخول</b><small>ينطق اسمك، أو يرحب بالمالك بعبارة خاصة.</small></span><input id="robotGreetingToggle" type="checkbox" checked></label>
+  <label class="robot-setting-row"><span><b>دعابة MAX المرتبطة بالموضوع</b><small>دعابة قصيرة من نفس مجال سؤالك، وتُعطّل تلقائياً في المواضيع الحساسة.</small></span><input id="robotHumorToggle" type="checkbox" checked></label>
+  <label class="robot-speed-row" for="robotHumorStyle"><span>أسلوب التعليق الإضافي</span><select id="robotHumorStyle" class="input"><option value="contextual" selected>ذكي ومناسب للموضوع</option><option value="humor">دعابة فقط</option><option value="insight">معلومة/نصيحة عملية من نفس الموضوع</option><option value="off">بدون تعليق إضافي</option></select></label>
+  <label class="robot-setting-row"><span><b>قراءة الإجابة كاملة تلقائياً</b><small>اختياري؛ افتراضياً يكتفي MAX بتعليق صوتي قصير.</small></span><input id="robotReadAnswersToggle" type="checkbox"></label>
+  <label class="robot-speed-row" for="robotVoiceRate"><span>سرعة الصوت</span><select id="robotVoiceRate" class="input"><option value="0.9">هادئ</option><option value="0.95" selected>طبيعي واضح</option><option value="1">متوازن</option><option value="1.08">حيوي</option><option value="1.12">سريع</option></select></label>
+  <label class="robot-speed-row" for="robotVoiceChoice"><span>الصوت المتاح الأفضل</span><select id="robotVoiceChoice" class="input"><option value="auto">اختيار أفضل صوت متاح تلقائياً</option></select></label>
+  <div class="robot-settings-foot" id="robotVoiceSupportNote">يستخدم الصوت المتاح في جهازك ومتصفحك، ولا يرسل صوتك إلى خادم AHMED AI MAX عبر ميزة النطق.</div>
+</section>
+<div class="action-row"><button class="btn secondary" id="testConnection">اختبار اتصال الذكاء</button><span id="connectionState" class="api-state">لم يتم اختبار الاتصال بعد</span></div>
+<div id="ownerEntry" hidden class="owner-entry"><b>مساحة المالك المستقلة</b><button class="btn" id="openOwnerHQFromSettings">فتح OWNER HQ</button></div>
+<div id="adminTools" hidden><div class="settings-head"><b>لوحة الإدارة</b><button class="btn secondary" id="loadAdmin">تحديث الإحصائيات والمستخدمين</button></div><pre id="adminOutput" class="admin-output">لا توجد بيانات بعد.</pre><div id="adminUsers" class="admin-users"></div></div>
+<div class="project-tools"><div class="settings-head"><b>MAX Projects — مشاريعك</b><button class="btn secondary" id="refreshProjects">تحديث</button></div><label class="field-label" for="projectName">اسم المشروع</label><input class="input" id="projectName" maxlength="80" placeholder="مثلاً: متجر إلكتروني"><label class="field-label" for="projectDescription">الوصف (اختياري)</label><input class="input" id="projectDescription" maxlength="400" placeholder="ملخص قصير للمشروع"><div class="action-row"><button class="btn" id="saveProject">حفظ المحادثة كمشروع</button><button class="btn secondary" id="exportProjects">تصدير المشاريع</button></div><div id="projectList" class="project-list">سجّل الدخول لحفظ المشاريع في حسابك.</div></div>
+<label class="field-label" for="memoryText">ذاكرة AHMED AI MAX</label><textarea class="input memory-input" id="memoryText" rows="5" placeholder="أضف معلومات تريد أن يستحضرها المساعد عند الحاجة. لا تضع كلمات مرور أو أسراراً حساسة."></textarea><button class="btn" id="saveMemory">حفظ الذاكرة ومزامنتها</button><div class="result">المحادثات والذاكرة تحفظ محلياً وتُزامن إلى قاعدة بيانات حسابك على الخادم عند توفر الاتصال. استخدم النسخ الاحتياطي أيضاً.</div><button class="btn secondary danger" id="clearAll">حذف جميع المحادثات والبيانات المحلية</button></div></div>
+
+<div class="settings-overlay membership-overlay" id="membershipOverlay" hidden><div class="membership-dialog" role="dialog" aria-modal="true" aria-labelledby="membershipTitle"><div class="settings-head"><div><small>AHMED AI MAX · MEMBERSHIP</small><b id="membershipTitle">مركز الاشتراكات والخطط</b></div><button id="closeMembership" class="icon-btn" type="button" aria-label="إغلاق الاشتراكات">✕</button></div><p class="membership-intro">الصوت والروبوت والتفاعلات الأساسية متاحة لجميع المستخدمين. الاشتراك يرفع حدود الاستخدام وموارد المهام المتقدمة فقط.</p><div class="plans-grid"><section class="plan-card"><b>Free</b><strong>0 دج</strong><small>20 طلباً يومياً · جميع ميزات MAX Companion والصوت والتفاعل.</small><span class="plan-included">متاح للجميع</span></section><section class="plan-card"><b>Pro</b><strong id="proPriceLabel">500 دج</strong><small>250 طلباً يومياً · 30 يوماً · موارد أعلى للمهام المتقدمة.</small><button class="btn" id="subscribePro">الاشتراك في Pro</button></section><section class="plan-card"><b>Ultra</b><strong id="ultraPriceLabel">1,000 دج</strong><small>1,000 طلب يومياً · 30 يوماً · حدود أعلى للمهام المكثفة.</small><button class="btn" id="subscribeUltra">الاشتراك في Ultra</button></section></div><label class="field-label" for="paymentMethod">طريقة الدفع</label><select class="input" id="paymentMethod"><option value="edahabia">البطاقة الذهبية EDAHABIA</option><option value="cib">بطاقة CIB</option></select><div class="result" id="billingNote">يتم تفعيل الاشتراك بعد تأكيد الدفع من خادم Chargily عبر webhook موثّق.</div><div class="membership-footnote">لا تتغير صلاحيات الحساب إلا بعد تأكيد الدفع من الخادم. لا تُدخل بيانات البطاقة في المحادثة.</div></div></div>
+<section class="owner-hq" id="ownerHQ" hidden aria-label="مركز قيادة المالك">
+  <aside class="owner-sidebar">
+    <div class="owner-brand"><span class="owner-mark">A</span><div><b>AHMED AI MAX</b><small>OWNER CONTROL CENTER</small></div></div>
+    <div class="owner-identity"><span class="owner-avatar">O</span><div><b>OWNER ACCESS</b><small id="ownerIdentityEmail">—</small></div></div>
+    <nav class="owner-nav" aria-label="أقسام مكتب المالك">
+      <button data-owner-view="overview" class="active"><span>◫</span> لوحة القيادة</button>
+      <button data-owner-view="health"><span>♥</span> صحة النظام والتشخيص</button>
+      <button data-owner-view="engines"><span>⚙</span> MAX ENGINE CONTROL</button>
+      <button data-owner-view="users"><span>♙</span> المستخدمون</button>
+      <button data-owner-view="billing"><span>◇</span> المدفوعات والإيرادات</button>
+      <button data-owner-view="providers"><span>⌘</span> مزودات الذكاء</button>
+      <button data-owner-view="security"><span>⬡</span> الأمن والمراقبة</button>
+      <button data-owner-view="features"><span>▦</span> الميزات والتحكم</button>
+      <button data-owner-view="incidents"><span>!</span> الحوادث التشغيلية</button>
+      <button data-owner-view="copilot"><span>✦</span> OWNER AI ADVISOR</button>
+      <button data-owner-view="audit"><span>≡</span> سجل التدقيق</button>
+      <button data-owner-view="backup"><span>▣</span> النسخ والاسترجاع</button>
+      <button data-owner-view="settings"><span>⚙</span> إعدادات المنصة</button>
+    </nav>
+    <div class="owner-sidebar-foot"><span class="owner-live-dot"></span> اتصال موثق · بيانات مباشرة</div>
+  </aside>
+  <main class="owner-main">
+    <header class="owner-topbar"><div><div class="owner-breadcrumb">AHMED AI MAX <span>/</span> OWNER HQ</div><h1 id="ownerViewTitle">لوحة القيادة</h1></div><div class="owner-top-actions"><span id="ownerGeneratedAt">—</span><button id="ownerRefresh" class="owner-button secondary">تحديث</button><button id="closeOwnerHQ" class="owner-button">العودة للتطبيق</button></div></header>
+    <div class="owner-content" id="ownerContent"><div class="owner-loading">جارٍ تحميل مركز القيادة…</div></div>
+  </main>
+</section>
+<div class="auth-overlay" id="authOverlay" hidden><form class="auth-card" id="authForm"><div class="brand-mark auth-mark">A<span>✦</span></div><div class="eyebrow">AHMED AI MAX</div><h1 id="authTitle">تسجيل الدخول</h1><p id="authSubtitle">سجّل الدخول إلى مساحة الذكاء الخاصة بك.</p><div id="authNameWrap" hidden><label class="field-label" for="authDisplayName">اسم العرض الذي تريد أن يناديك به AHMED AI MAX (اختياري)</label><input class="input" id="authDisplayName" type="text" autocomplete="nickname" minlength="2" maxlength="32" placeholder="مثلاً: أحمد أو Sarah — يمكنك إضافته لاحقاً"></div><label class="field-label" for="authEmail">البريد الإلكتروني</label><input class="input" id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"><label class="field-label" for="authPassword">كلمة المرور</label><input class="input" id="authPassword" type="password" autocomplete="current-password" required minlength="12" maxlength="200" placeholder="12 حرفاً على الأقل"><div id="authConfirmWrap" hidden><label class="field-label" for="authConfirm">تأكيد كلمة المرور</label><input class="input" id="authConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="200" placeholder="أعد كتابة كلمة المرور"></div><div id="turnstileContainer" class="turnstile-container" hidden></div><button class="btn auth-submit" id="authSubmit" type="submit">دخول</button><p class="auth-error" id="authError" role="alert"></p><button class="auth-switch" id="authToggle" type="button">إنشاء حساب جديد</button><small id="authFootnote" class="auth-footnote">التسجيل متاح للحسابات الجديدة. استخدم بريداً تملكه وكلمة مرور قوية من 12 حرفاً على الأقل. لا تتوفر استعادة كلمة المرور قبل تهيئة خدمة البريد الإلكتروني. <a href="/privacy.html" target="_blank" rel="noopener">الخصوصية</a> · <a href="/terms.html" target="_blank" rel="noopener">الشروط</a></small><button class="auth-switch" id="forgotPassword" type="button" hidden>نسيت كلمة المرور؟</button></form><form class="auth-card" id="forgotPanel" hidden><div class="eyebrow">ACCOUNT RECOVERY</div><h2>استعادة كلمة المرور</h2><p>سنرسل رابطاً صالحاً لمدة 15 دقيقة إلى بريدك إن كان مرتبطاً بحساب.</p><label class="field-label" for="forgotEmail">البريد الإلكتروني</label><input class="input" id="forgotEmail" type="email" required maxlength="254" autocomplete="email"><button class="btn auth-submit" id="forgotSubmit" type="submit">إرسال رابط الاستعادة</button><p class="auth-error" id="forgotError" role="alert"></p><button class="auth-switch" id="forgotBack" type="button">العودة لتسجيل الدخول</button></form><form class="auth-card" id="resetPanel" hidden><div class="eyebrow">SECURE PASSWORD RESET</div><h2>اختر كلمة مرور جديدة</h2><label class="field-label" for="resetPassword">كلمة المرور الجديدة</label><input class="input" id="resetPassword" type="password" minlength="12" maxlength="200" autocomplete="new-password" required><label class="field-label" for="resetConfirm">تأكيد كلمة المرور</label><input class="input" id="resetConfirm" type="password" minlength="12" maxlength="200" autocomplete="new-password" required><button class="btn auth-submit" id="resetSubmit" type="submit">تحديث كلمة المرور</button><p class="auth-error" id="resetError" role="alert"></p><button class="auth-switch" id="resetBack" type="button">العودة لتسجيل الدخول</button></form></div>
+<div class="image-overlay" id="codeOverlay" hidden><section class="image-dialog code-dialog v41-code-dialog"><header><div><div class="eyebrow">MAX PYTHON LAB 3.0</div><b>مختبر البرمجة والتحليل</b><small>بيئة Python معزولة ومؤقتة · الإنترنت الخارجي معطّل داخل Sandbox</small></div><button class="icon-btn" id="closeCode" aria-label="إغلاق">✕</button></header><div class="python-template-row"><button type="button" data-python-template="math">حسابات ورياضيات</button><button type="button" data-python-template="data">تحليل بيانات</button><button type="button" data-python-template="chart">رسم بياني</button><button type="button" data-python-template="libraries">فحص المكتبات</button></div><label class="field-label" for="codeInput">كود Python</label><textarea class="input code-editor" id="codeInput" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="import math&#10;print(math.sqrt(144))"></textarea><div class="code-actions"><button class="btn" id="executeCode">▶ تشغيل · وحدتان</button><span id="codeStatus" class="auth-footnote" aria-live="polite"></span></div><div class="python-output-head"><b>نتيجة التنفيذ</b><button type="button" id="copyCodeOutput">نسخ النتيجة</button></div><pre class="code-output" id="codeOutput">ستظهر نتيجة التنفيذ هنا.</pre><div class="python-artifacts" id="codeArtifacts" aria-live="polite"></div><p class="python-security-note">كل تشغيل يتم في Sandbox مؤقت منفصل، بحدود موسّعة للكود والمخرجات، وSandbox مستقل بلا اتصال إنترنت خارجي.</p></section></div>
+<div class="company-studio-overlay" id="companyStudioOverlay" hidden>
+ <section class="company-studio-dialog" role="dialog" aria-modal="true" aria-labelledby="companyStudioTitle">
+  <header class="company-studio-head"><div><small>AHMED AI MAX · COMPANY WORKSPACE</small><h2 id="companyStudioTitle">MAX Company Studio</h2><p>مساحة خاصة لإدارة أهدافك ومشاريعك وتنفيذ العمل.</p></div><button class="icon-btn" id="closeCompanyStudio" type="button" aria-label="إغلاق">✕</button></header>
+  <div class="company-studio-body">
+   <div class="company-kpi-grid" id="companyKpis"><article><small>طلبات الذكاء · 30 يوماً</small><b>—</b></article><article><small>أيام النشاط</small><b>—</b></article><article><small>المشاريع المحفوظة</small><b>—</b></article><article><small>المهام المكتملة</small><b>—</b></article></div>
+   <div class="company-studio-columns">
+    <section class="company-panel"><div class="company-panel-head"><div><b>لوحة التنفيذ</b><small>مهامك الخاصة محفوظة في حسابك السحابي</small></div><button class="btn secondary" id="refreshCompanyStudio" type="button">تحديث</button></div>
+     <form id="companyTaskForm" class="company-task-form"><label>عنوان المهمة<input class="input" id="companyTaskTitle" maxlength="120" required placeholder="مثلاً: إعداد عرض المستثمرين"></label><label>وصف مختصر<textarea class="input" id="companyTaskDescription" rows="2" maxlength="1000" placeholder="النتيجة المطلوبة أو الخطوات المهمة"></textarea></label><div class="company-task-fields"><label>الأولوية<select class="input" id="companyTaskPriority"><option value="normal">عادية</option><option value="high">عالية</option><option value="low">منخفضة</option></select></label><label>تاريخ الاستحقاق<input class="input" id="companyTaskDue" type="date"></label></div><button class="btn" id="companyTaskSubmit" type="submit">＋ إضافة المهمة</button></form>
+     <input class="company-task-search" id="companyTaskSearch" type="search" maxlength="120" placeholder="ابحث في المهام…" aria-label="ابحث في المهام"><div class="company-task-filters"><button type="button" class="active" data-company-filter="all">الكل</button><button type="button" data-company-filter="todo">قيد الانتظار</button><button type="button" data-company-filter="doing">قيد التنفيذ</button><button type="button" data-company-filter="done">مكتملة</button></div>
+     <div id="companyTaskList" class="company-task-list"><p>سجّل الدخول لعرض مهامك.</p></div>
+    </section>
+    <aside class="company-panel company-actions-panel"><b>أدوات الشركة</b><button type="button" id="companyAskAutopilot" class="company-action"><span>↗</span><div><b>حوّل هدفاً إلى خطة تنفيذ</b><small>يفتح MAX Autopilot مع قالب عمل متكامل</small></div></button><button type="button" id="companyExportTasks" class="company-action"><span>⇩</span><div><b>تصدير المهام CSV</b><small>تنسيق بيانات مفتوح يمكن تحليله في Excel</small></div></button><section class="company-smart-docs"><span class="smart-doc-icon">✦</span><b>MAX SMART DOCUMENTS</b><p>اطلب المستند داخل المحادثة بلغتك. سيفهم AHMED AI MAX تلقائياً هل تريد PDF أو Word أو Excel، وينشئ الملف دون قوائم تصدير.</p></section><div class="company-security-note"><b>الخصوصية والعزل</b><p>كل مهمة مرتبطة بحسابك. لا يمكن لحساب آخر قراءتها أو تعديلها عبر واجهات المنصة.</p></div></aside>
+   </div>
+   <p class="company-studio-footnote" id="companyStudioStatus" aria-live="polite">المؤشرات مبنية على نشاط حسابك الفعلي، وليست أرقاماً تقديرية.</p>
+  </div>
+ </section>
+</div>
+<div class="proofbook-overlay" id="proofbookOverlay" hidden><section class="proofbook-dialog"><header><div><b>◈ دفتر الإثبات — ProofLoop</b><small>الادعاءات التي حوّلتها إلى اختبارات قابلة للتحقق</small></div><button class="icon-btn" id="closeProofbook">✕</button></header><div id="proofbookList" class="proofbook-list"></div><footer><button class="btn secondary" id="exportProofbook">تصدير دفتر الإثبات</button><button class="btn" id="closeProofbookBottom">إغلاق</button></footer></section></div>
+<div class="game-studio-overlay" id="gameStudioOverlay" hidden>
+ <section class="game-studio-dialog" role="dialog" aria-modal="true" aria-labelledby="gameStudioTitle">
+  <header class="game-studio-head"><div><small>AHMED AI MAX · INTERACTIVE GAME LAB</small><h2 id="gameStudioTitle">MAX GAME STUDIO</h2><p>أنشئ مشروع لعبة منظمًا مع ملفات المحرك وتعليمات التشغيل وفحوص هيكل المشروع.</p></div><button class="icon-btn" id="closeGameStudio" type="button" aria-label="إغلاق">✕</button></header>
+  <label class="field-label" for="gamePrompt">فكرة اللعبة ومتطلباتها</label>
+  <textarea id="gamePrompt" class="input game-studio-prompt" rows="5" maxlength="6000" placeholder="مثال: لعبة سباق سيارات ليلية، انجراف، ذكاء اصطناعي للخصوم، مراحل، متجر ترقيات، حفظ التقدم، وتحكم مناسب للهاتف والكمبيوتر…"></textarea>
+  <div class="game-studio-options">
+   <label>محرك اللعبة<select id="gameEngine" class="input"><option value="game-browser">HTML5 Canvas · لعبة متصفح مستقلة</option><option value="game-three">Three.js · لعبة ثلاثية الأبعاد</option><option value="game-phaser">Phaser 3 · لعبة ثنائية الأبعاد</option><option value="game-godot">Godot 4 · مشروع قابل للفتح في Godot</option><option value="game-unity">Unity C# · مشروع قابل للفتح في Unity</option></select></label>
+   <label>المنصة المستهدفة<select id="gamePlatform" class="input"><option value="responsive-web">متصفح · هاتف وكمبيوتر</option><option value="desktop">كمبيوتر</option><option value="android">Android</option><option value="cross-platform">متعدد المنصات</option></select></label>
+   <label>نوع اللعبة<select id="gameGenre" class="input"><option>سباق ومركبات</option><option>أكشن ومغامرة</option><option>منصات وقفز</option><option>استراتيجية ومحاكاة</option><option>ألغاز وتعليم</option><option>رعب وبقاء</option><option>لعبة رياضية</option><option>نوع مخصص</option></select></label>
+   <label>مستوى التسليم<select id="gameDepth" class="input"><option value="vertical-slice">Vertical Slice قابلة للعب ومكتملة الحلقة</option><option value="prototype">نموذج أولي سريع</option><option value="production">بنية إنتاجية موسعة</option></select></label>
+  </div>
+  <div class="game-studio-quality"><b>بوابة جودة اللعبة</b><span>ملفات المحرك المطلوبة · حلقة لعب كاملة · إدخال للهاتف والكمبيوتر · حالات فوز وخسارة · README · اختبارات أو قائمة تحقق · عدم ادعاء البناء قبل تشغيله.</span></div>
+  <div class="game-studio-actions"><button class="btn" id="generateGameProject" type="button">🎮 أنشئ مشروع اللعبة</button><span id="gameStudioStatus" aria-live="polite">تُحفظ ملفات المشروع في ZIP. ألعاب الويب المدعومة تحصل على معاينة معزولة داخل التطبيق.</span></div>
+ </section>
+</div>
+<div class="project-preview-overlay" id="projectPreviewOverlay" hidden>
+ <section class="project-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="projectPreviewTitle">
+  <header><div><small>MAX FORGE · SANDBOXED PREVIEW</small><h2 id="projectPreviewTitle">معاينة المشروع</h2><p>المعاينة تعمل داخل إطار معزول، ولا تمثل بناءً أصلياً أو اختبار نشر.</p></div><button class="icon-btn" id="closeProjectPreview" type="button" aria-label="إغلاق">✕</button></header>
+  <p id="projectPreviewStatus" class="project-preview-status" aria-live="polite">المعاينة معزولة عن الشبكة ومحتوى حسابك.</p><iframe id="projectPreviewFrame" title="معاينة المشروع" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+ </section>
+</div>
+<div class="app-forge-overlay" id="appForgeOverlay" hidden>
+ <section class="app-forge-dialog" role="dialog" aria-modal="true" aria-labelledby="appForgeTitle">
+  <header><div><small>AHMED AI MAX · PROJECT GENERATION ENGINE</small><h2 id="appForgeTitle">MAX APP FORGE</h2><p>اكتب وصفك بلغتك. سيفهم MAX نوع المنتج ويجهّز ملفات الموقع أو التطبيق ثم يجمعها في ZIP قابل للتنزيل.</p></div><button class="icon-btn" id="closeAppForge" type="button" aria-label="إغلاق">✕</button></header>
+  <label class="field-label" for="appForgePrompt">وصف المشروع</label>
+  <textarea id="appForgePrompt" class="input app-forge-prompt" rows="6" maxlength="5000" placeholder="مثال: أنشئ موقعاً متجاوباً لشركة عقارات في الجزائر، مع الصفحة الرئيسية والعقارات ونموذج تواصل…"></textarea>
+  <div class="app-forge-options"><label>نوع المشروع<select id="appForgeStack" class="input"><option value="static">موقع HTML/CSS/JavaScript مستقل</option><option value="vite-react">React + Vite</option><option value="node-api">Node.js API + واجهة ويب</option><option value="python">Python application</option><option value="nextjs">Next.js full-stack website</option><option value="expo">Expo React Native · Android / iOS</option><option value="electron">Electron · Windows desktop</option></select></label><label>حجم التسليم<select id="appForgeDepth" class="input"><option value="complete">مشروع متكامل ومنظم</option><option value="prototype">نموذج أولي سريع</option><option value="starter">هيكل بداية قابل للتوسعة</option></select></label></div>
+  <div class="app-forge-generate"><button class="btn" id="generateAppProject" type="button">✦ أنشئ المشروع بالذكاء الاصطناعي</button><span>سيُنشأ أرشيف ZIP من الملفات التي يعيدها النموذج بصيغة ملفات واضحة.</span></div>
+ </section>
+</div>
+
+<div class="creative-studio-overlay" id="creativeStudioOverlay" hidden>
+ <section class="creative-studio-dialog" role="dialog" aria-modal="true" aria-labelledby="creativeStudioTitle">
+  <header class="creative-studio-head">
+   <div><small>AHMED AI MAX · CREATIVE PRODUCTION SYSTEM</small><h2 id="creativeStudioTitle">MAX CREATIVE UNIVERSE</h2><p>حوّل فكرتك إلى حزمة إنتاج منظمة قابلة للتنزيل، من السيناريو والتخطيط إلى الترجمة والجدول الزمني وأصول المشروع.</p></div>
+   <button class="icon-btn" id="closeCreativeStudio" type="button" aria-label="إغلاق">✕</button>
+  </header>
+  <div class="creative-module-grid" aria-label="نوع الإنتاج الإبداعي">
+   <label><span>نوع الاستوديو</span><select class="input" id="creativeType">
+    <option value="film">MAX FILM STUDIO — أفلام قصيرة وطويلة</option>
+    <option value="series">MAX SERIES FACTORY — مسلسلات وحلقات</option>
+    <option value="video">MAX VIDEO STUDIO — فيديوهات وإعلانات</option>
+    <option value="editor">MAX PRO EDITOR — مونتاج وخطة تحرير</option>
+    <option value="animation">MAX ANIMATION LAB — رسوم متحركة</option>
+    <option value="sound">MAX SOUND STUDIO — صوت وموسيقى ومؤثرات</option>
+    <option value="cinema">MAX CINEMA DIRECTOR — إخراج سينمائي</option>
+    <option value="content">MAX CONTENT FACTORY — محتوى المنصات</option>
+    <option value="design">MAX DESIGN LAB — هوية وملصقات وتصاميم</option>
+    <option value="3d">MAX 3D WORLD — مشاهد ومجسمات ثلاثية الأبعاد</option>
+   </select></label>
+   <label><span>نوع التسليم</span><select class="input" id="creativeTarget"><option value="production-pack">حزمة إنتاج كاملة قابلة للتنزيل</option><option value="preproduction">تخطيط ما قبل الإنتاج</option><option value="social-pack">حزمة محتوى للنشر</option><option value="edit-pack">خطة مونتاج وترجمة وتوقيت</option></select></label>
+   <label><span>لغة الإنتاج</span><select class="input" id="creativeLanguage"><option value="auto">لغة الفكرة تلقائياً</option><option value="ar">العربية</option><option value="dz">الدارجة الجزائرية</option><option value="fr">Français</option><option value="en">English</option></select></label>
+   <label><span>المنصة / الجمهور</span><select class="input" id="creativePlatform"><option value="web-social">ويب ومنصات اجتماعية</option><option value="youtube">YouTube</option><option value="tiktok-reels">TikTok / Reels / Shorts</option><option value="cinema-tv">سينما وتلفزيون</option><option value="streaming">منصات بث</option><option value="portfolio">عرض احترافي / Portfolio</option><option value="custom">مخصص حسب الفكرة</option></select></label>
+  </div>
+  <label class="field-label" for="creativePrompt">الفكرة والتفاصيل الإبداعية</label>
+  <textarea id="creativePrompt" class="input creative-prompt" rows="6" maxlength="8000" placeholder="مثال: أريد فيلماً قصيراً مدته 8 دقائق عن شاب جزائري يكتشف مدينة مستقبلية تحت الصحراء. أريد حبكة أصلية، شخصيات عميقة، حواراً طبيعياً، مشاهد سينمائية، موسيقى مناسبة، Storyboard، Shot List وترجمة SRT…"></textarea>
+  <div class="creative-capability-strip">
+   <span>سيناريو / Bible</span><span>Storyboard</span><span>Shot List</span><span>Timeline / EDL</span><span>SRT Subtitles</span><span>Audio Cues</span><span>Asset Register</span><span>3D Specs</span>
+  </div>
+  <div class="creative-quality-note"><b>إنتاج فعلي + ملفات المشروع</b><p>إلى جانب حزم NVIDIA، افتح محرك الإنتاج المحلي لتصدير فيديو Animatic/موشن غرافيك، قص فيديو مستورد إلى WebM/MP4 حسب دعم المتصفح، صوت WAV تركيبي، تصميم SVG/PNG، ومجسم OBJ/MTL حقيقي. سيظهر نوع المخرج وحدوده قبل التنزيل.</p></div>
+  <div class="creative-actions"><button class="btn" id="generateCreativeProject" type="button">🎬 أنشئ حزمة الإنتاج</button><button class="btn secondary" id="creativeGenerateKeyVisual" type="button">✧ أنشئ صورة / ملصق</button><button class="btn secondary media-studio-launch" id="openMediaProduction" type="button">🎞️ محرك الإنتاج الفعلي</button><span id="creativeStudioStatus" aria-live="polite">يتم توليد الحزمة عبر NVIDIA ثم فحص ملفاتها وتجميعها محلياً في ZIP.</span></div>
+ </section>
+</div>
+
+<div class="media-production-overlay" id="mediaProductionOverlay" hidden>
+ <section class="media-production-dialog" role="dialog" aria-modal="true" aria-labelledby="mediaProductionTitle">
+  <header class="media-production-head"><div><small>AHMED AI MAX V56 · OMEGA MEDIA ENGINE</small><h2 id="mediaProductionTitle">MAX MEDIA PRODUCTION</h2><p>أنتج مخرجات قابلة للتشغيل والتنزيل من داخل المتصفح: فيديو WebM متحرك، صوت WAV، تصميم SVG/PNG، ومجسم OBJ/MTL. المعالجة محلية على جهازك.</p></div><button class="icon-btn" id="closeMediaProduction" type="button" aria-label="إغلاق">✕</button></header>
+  <div class="media-production-grid">
+   <label class="media-production-field">عنوان الإنتاج<input id="mediaProductionTitleInput" maxlength="90" placeholder="عنوان الفيلم أو التصميم"></label>
+   <label class="media-production-field">نسبة الأبعاد<select id="mediaAspectRatio"><option value="landscape">16:9 — أفقي</option><option value="portrait">9:16 — عمودي</option><option value="square">1:1 — مربع</option></select></label>
+   <label class="media-production-field">مدة الفيديو<select id="mediaDuration"><option value="8">8 ثوانٍ</option><option value="12" selected>12 ثانية</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option></select></label>
+   <label class="media-production-field">طابع الصوت<select id="mediaSoundMood"><option value="cinematic">سينمائي هادئ</option><option value="uplifting">ملهم ومشرق</option><option value="minimal">بسيط وتأملي</option></select></label>
+  </div>
+  <label class="media-production-field">وصف المشاهد أو الفكرة<textarea id="mediaProductionBrief" maxlength="8000" placeholder="اكتب عنواناً ومشاهد قصيرة، كل مشهد في سطر. سيحوّلها محرك الفيديو إلى لوحات متحركة Animatic."></textarea></label>
+  <div class="media-production-grid">
+   <label class="media-production-field">فيديو مصدر اختياري لـ MAX PRO EDITOR<input id="mediaSourceVideo" type="file" accept="video/*"></label>
+   <label class="media-production-field">وقت القص (بالثواني) — البداية والنهاية<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="mediaTrimStart" type="number" min="0" step="0.1" value="0" aria-label="بداية القص"><input id="mediaTrimEnd" type="number" min="0" step="0.1" placeholder="نهاية المقطع" aria-label="نهاية القص"></div></label>
+  </div>
+  <div class="media-production-actions"><button class="btn" id="mediaRenderVideo" type="button">🎬 رندر فيديو / قص</button><button class="btn secondary" id="mediaRenderAudio" type="button">♫ توليد WAV</button><button class="btn secondary" id="mediaRenderDesign" type="button">✧ تصدير SVG / PNG</button><button class="btn secondary" id="mediaRender3D" type="button">⬡ بناء OBJ / 3D</button></div>
+  <div class="media-production-note"><b>حدود التصدير بوضوح:</b> الفيديو الناتج من النص هو Animatic/موشن غرافيك وليس تصويراً حياً. قص الفيديو المصدر يعيد ترميزه إلى WebM وقد يفقد الصوت في المتصفحات التي لا تسمح بالتقاط مسار الصوت. ملف WAV هو خلفية نغمية تركيبية، وليس غناءً أو موسيقى أوركسترالية. مجسم OBJ شبكة هندسية حقيقية قابلة للاستيراد، ويحتاج Blender أو عارضاً خارجياً للرندر. لا يوجد اتصال بخدمة فيديو مدفوعة أو إرسال لملفاتك.</div>
+  <span id="mediaProductionStatus" role="status" aria-live="polite">جاهز. اختر أحد محركات التصدير.</span>
+  <div id="mediaProductionOutput" aria-live="polite"></div>
+ </section>
+</div>
+
+<div class="document-studio-overlay" id="documentStudioOverlay" hidden>
+ <section class="document-studio-dialog" role="dialog" aria-modal="true" aria-labelledby="documentStudioTitle">
+  <header class="document-studio-head"><div><small>AHMED AI MAX · BEAST CREATION ENGINE</small><h2 id="documentStudioTitle">MAX DOCUMENT FACTORY</h2><p>اختر الصيغة، اشرح ما تريد، ودع الذكاء الاصطناعي يبني المحتوى ثم ينشئ الملف.</p></div><button class="icon-btn" id="closeDocumentStudio" type="button" aria-label="إغلاق">✕</button></header>
+  <div class="document-format-grid" role="group" aria-label="صيغة المستند">
+   <label class="document-format-card active"><input type="radio" name="documentFormat" value="pdf" checked><span class="document-format-icon pdf">PDF</span><b>PDF</b><small>تقارير وكتب وجداول جاهزة</small></label>
+   <label class="document-format-card"><input type="radio" name="documentFormat" value="docx"><span class="document-format-icon word">W</span><b>Word</b><small>مستندات قابلة للتحرير</small></label>
+   <label class="document-format-card"><input type="radio" name="documentFormat" value="xlsx"><span class="document-format-icon excel">X</span><b>Excel</b><small>جداول وحسابات وبيانات</small></label>
+   <label class="document-format-card"><input type="radio" name="documentFormat" value="pptx"><span class="document-format-icon ppt">P</span><b>PowerPoint</b><small>عروض تقديمية وشرائح</small></label>
+  </div>
+  <label class="field-label" for="documentPrompt">وصف الملف — اكتب ما تريد بالتفصيل</label>
+  <textarea id="documentPrompt" class="input document-prompt" rows="6" maxlength="5000" placeholder="مثال: أنشئ جدول ضرب من 1 إلى 20، مع غلاف بسيط، ألوان مريحة، وجداول واضحة باللغة العربية…"></textarea>
+  <div class="document-options-row"><label>نوع المستند<select id="documentType" class="input"><option value="report">تقرير احترافي</option><option value="academic">بحث أو تقرير أكاديمي</option><option value="business">خطة عمل أو مستند شركة</option><option value="resume">سيرة ذاتية أو ملف مهني</option><option value="manual">دليل أو كتيّب إجرائي</option><option value="financial">تقرير مالي وجداول</option><option value="general">مستند عام</option></select></label><label>أسلوب المستند<select id="documentStyle" class="input"><option value="professional">احترافي</option><option value="academic">أكاديمي</option><option value="minimal">بسيط ونظيف</option><option value="colorful">ملون وتعليمي</option></select></label><label>لغة الملف<select id="documentLanguage" class="input"><option value="auto">تلقائية من الوصف</option><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label></div>
+  <div class="document-generate-row"><button class="btn" id="generateDocument" type="button">✦ أنشئ الملف بالذكاء الاصطناعي</button><span id="documentStudioStatus" aria-live="polite">سيظهر الملف داخل المحادثة بعد مراجعته.</span></div>
+  <div class="document-studio-footnote"><span>✧</span> سيُنشأ المحتوى أولاً بواسطة الذكاء الاصطناعي، ثم يُحوّل محلياً إلى الصيغة المختارة. لا تُرسل مستنداتك لخدمة خارجية إلا عند إرفاقها بالمحادثة.</div>
+ </section>
+</div>
+
+<div class="image-overlay" id="imageOverlay" hidden><section class="image-dialog" role="dialog" aria-modal="true" aria-labelledby="imageStudioTitle"><header><div><b id="imageStudioTitle">MAX IMAGE STUDIO</b><small>حوّل وصفك إلى صورة أصلية</small></div><button class="icon-btn" id="closeImage" type="button" aria-label="إغلاق">✕</button></header><label class="field-label" for="imagePromptInput">وصف الصورة</label><textarea id="imagePromptInput" class="input image-prompt-input" rows="3" maxlength="1800" placeholder="صف الصورة التي تريد إنشاءها بالتفصيل…"></textarea><div class="image-studio-actions"><button class="btn" id="startImageGeneration" type="button">✦ إنشاء الصورة</button><span id="imageGenerationNote" aria-live="polite">اكتب وصفاً واضحاً ثم ابدأ الإنشاء.</span></div><img id="generatedImagePreview" alt="الصورة المنشأة" hidden><a id="downloadGeneratedImage" class="btn secondary" download="ahmed-ai-image.png" hidden>تنزيل الصورة</a></section></div>
+
+<div class="release-overlay" id="releaseNotesOverlay" hidden>
+  <section class="release-dialog" role="dialog" aria-modal="true" aria-labelledby="releaseNotesTitle">
+    <header><div><small>AHMED AI MAX · RELEASE NOTES</small><h2 id="releaseNotesTitle">سجل التحديثات</h2></div><button class="release-close" id="closeReleaseNotes" type="button" aria-label="إغلاق">✕</button></header>
+    <p id="releaseNotesSummary">تفاصيل الإصدار الحالي.</p>
+    <ul id="releaseNotesList"></ul>
+    <footer><span id="releaseVersionStamp">V28.0.0</span><button class="btn" id="closeReleaseNotesBottom" type="button">تم</button></footer>
+  </section>
+</div>
+<div id="ownerDynamicControlRegistry" hidden aria-hidden="true">
+  <i data-owner-dynamic-id="ownerAnnouncementEnabled"></i><i data-owner-dynamic-id="ownerAnnouncementText"></i><i data-owner-dynamic-id="ownerCopilotPrompt"></i><i data-owner-dynamic-id="ownerCopilotResult"></i><i data-owner-dynamic-id="ownerDetailPlan"></i><i data-owner-dynamic-id="ownerDetailQuota"></i><i data-owner-dynamic-id="ownerDetailQuotaDays"></i><i data-owner-dynamic-id="ownerDetailQuotaReason"></i><i data-owner-dynamic-id="ownerDetailRole"></i><i data-owner-dynamic-id="ownerDetailStatus"></i><i data-owner-dynamic-id="ownerIncidentDescription"></i><i data-owner-dynamic-id="ownerIncidentSeverity"></i><i data-owner-dynamic-id="ownerIncidentTitle"></i><i data-owner-dynamic-id="ownerMaintenance"></i><i data-owner-dynamic-id="ownerNewNote"></i><i data-owner-dynamic-id="ownerProPrice"></i><i data-owner-dynamic-id="ownerRegistrationOpen"></i><i data-owner-dynamic-id="ownerUltraPrice"></i><i data-owner-dynamic-id="ownerUserPlan"></i><i data-owner-dynamic-id="ownerUserSearch"></i><i data-owner-dynamic-id="ownerUserStatus"></i><i data-owner-dynamic-id="ownerBillingSearch"></i><i data-owner-dynamic-id="ownerBillingStatus"></i><i data-owner-dynamic-id="ownerRunBackup"></i><i data-owner-dynamic-id="ownerRefreshBackups"></i><i data-owner-dynamic-id="ownerEngineAction"></i><i data-owner-dynamic-id="ownerEngineProject"></i><i data-owner-dynamic-id="ownerEngineInput"></i><i data-owner-dynamic-id="ownerEngineOutput"></i><i data-owner-dynamic-id="ownerEngineStart"></i><i data-owner-dynamic-id="ownerEngineDuration"></i><i data-owner-dynamic-id="ownerEnginePreset"></i><i data-owner-dynamic-id="ownerEngineUrl"></i><i data-owner-dynamic-id="ownerEngineConsent"></i><i data-owner-dynamic-id="ownerEngineRun"></i><i data-owner-dynamic-id="ownerEngineJobResult"></i><i data-owner-dynamic-id="ownerEnginesRefresh"></i>
+</div>
+<div class="global-announcement" id="globalAnnouncement" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script><script type="module" src="media-studio.js"></script><script src="avatar-2d.js" defer></script>
+<script src="update-manager.js"></script>
+<script src="pwa-install.js"></script>
+<!-- Adsterra Popunder only: supplied and approved ad unit -->
+<script data-cfasync="false" src="https://abscloud.org/1/cc75212fd468b7a8b947b72e5fac9184"></script>
+
+</body></html>

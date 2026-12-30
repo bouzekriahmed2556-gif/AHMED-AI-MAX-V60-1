@@ -1,0 +1,25 @@
+/* V57 — MAX ENGINE CONTROL */
+.v57-engine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.v57-engine-card{min-width:0;padding:16px;border:1px solid rgba(105,157,221,.2);border-radius:16px;background:linear-gradient(145deg,rgba(20,38,67,.72),rgba(8,16,34,.78));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.v57-engine-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.v57-engine-top>div{display:grid;gap:4px;min-width:0}
+.v57-engine-top b{font-size:14px;color:#e8f4ff}
+.v57-engine-top small,.v57-engine-version{color:#89a6c8;font-size:11px;overflow-wrap:anywhere}
+.v57-engine-version{margin:12px 0 8px;min-height:17px}
+.v57-engine-card ul{margin:0;padding-inline-start:18px;color:#b7c8dc;font-size:12px;line-height:1.8}
+.v57-engine-setup{margin:10px 0 0;color:#f4c67c;font-size:11px;line-height:1.7}
+.v57-engine-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.v57-engine-form label{display:grid;gap:7px;color:#c7d7e9;font-size:12px;min-width:0}
+.v57-engine-form .owner-input,.v57-engine-form .owner-select{width:100%;min-width:0;box-sizing:border-box}
+.v57-engine-form .v57-consent{grid-column:1/-1;display:flex;flex-direction:row;align-items:flex-start;gap:9px;line-height:1.7;padding:11px 13px;border:1px solid rgba(246,190,92,.2);border-radius:12px;background:rgba(246,190,92,.055)}
+.v57-consent input{margin-top:4px;accent-color:#60b7ff;flex:0 0 auto}
+.v57-engine-form>button{justify-self:start;min-width:220px}
+.v57-engine-form .owner-note{grid-column:1/-1;margin:0}
+.v57-engine-job{margin-top:16px;min-height:58px;padding:13px;border-radius:13px;border:1px solid rgba(104,162,225,.2);background:rgba(3,10,25,.55);color:#b9cce2;font-size:12px;overflow-wrap:anywhere}
+.v57-engine-job p{margin:8px 0;color:#99b7d8}
+.v57-engine-job pre{white-space:pre-wrap;max-height:260px;overflow:auto;margin:8px 0 0;color:#c8e3ff;font:12px/1.65 ui-monospace,Consolas,monospace}
+.v57-engine-steps{margin:12px 0;padding-inline-start:24px;color:#bdd0e6;line-height:2}
+.v57-engine-steps code{direction:ltr;unicode-bidi:embed;color:#91d9ff}
+.v57-engine-warning{padding:12px 14px;border:1px solid rgba(248,177,89,.23);border-radius:12px;background:rgba(248,177,89,.06);color:#f3c783;font-size:12px;line-height:1.8}
+@media(max-width:900px){.v57-engine-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.v57-engine-form{grid-template-columns:1fr}.v57-engine-form>button{width:100%;min-width:0}.v57-engine-card{padding:13px}.v57-engine-top{align-items:center}}

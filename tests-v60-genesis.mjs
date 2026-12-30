@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const pkg=JSON.parse(await readFile(new URL('./package.json',import.meta.url),'utf8'));
+const version=JSON.parse(await readFile(new URL('./public/version.json',import.meta.url),'utf8'));
+const html=await readFile(new URL('./public/index.html',import.meta.url),'utf8');
+const css=await readFile(new URL('./public/styles-v60.css',import.meta.url),'utf8');
+const avatar=await readFile(new URL('./public/avatar-2d.js',import.meta.url),'utf8');
+const worker=await readFile(new URL('./src/index.js',import.meta.url),'utf8');
+const deploy=await readFile(new URL('./tools/deploy-v60.mjs',import.meta.url),'utf8');
+assert.equal(pkg.version,'60.1.0'); assert.equal(version.version,'60.1.0');
+assert.match(html,/styles-v60\.css/); assert.match(html,/V60\.1\.0/);
+assert.match(css,/@media\(max-width:850px\)/); assert.match(css,/source-card/);
+for(const id of ['halo-ice','halo-solar','halo-emerald','halo-rose','visor-gold','shell-carbon','hair-crimson','halo-rainbow']) assert.ok(avatar.includes(id),`missing cosmetic ${id}`);
+assert.match(worker,/version: "60\.1\.0"/);
+assert.match(deploy,/verifyWorkerHealth\(url\)/); assert.match(deploy,/expectedVersion = PACKAGE\.version/); assert.match(deploy,/startLocalAgent\(\)/);
+console.log('PASS: V60 metadata, responsive theme, hidden chat source cards, expanded MAX Atelier, versioned health gate and one-click Local Agent deployment.');

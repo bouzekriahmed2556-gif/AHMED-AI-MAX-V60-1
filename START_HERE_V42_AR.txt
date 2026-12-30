@@ -1,0 +1,16 @@
+AHMED AI MAX V50 — BEAST MODE
+
+1) فك ضغط الحزمة إلى مجلد جديد، ولا تستبدل مجلد V41 مباشرة.
+2) ثبّت Node.js 22.19 أو أحدث.
+3) افتح CMD داخل مجلد المشروع.
+4) شغّل DEPLOY_V50.bat، أو نفّذ:
+   npm ci
+   npm test
+   npx wrangler login
+   npx wrangler deploy
+5) بعد نشر Worker، أعد نشر runner-service منفصلاً حتى تحصل على حدود Python الجديدة.
+6) أضف RUNNER_URL وRUNNER_SHARED_SECRET إلى Cloudflare Secrets؛ وأضف E2B_API_KEY وRUNNER_SHARED_SECRET إلى بيئة Runner. لا تشارك هذه الأسرار.
+7) اختبر إنشاء PDF/Word/Excel/PowerPoint، وقراءة الملفات، وصورة/PDF ممسوح ضوئياً، وPython على الموقع الحي قبل فتحه للمستخدمين.
+
+لا توجد ترحيلات D1 جديدة في V50. نسخة V41 الاحتياطية موجودة في BACKUP_V41.
+راجع README_V50_AR.md وV50_TEST_REPORT_AR.md للحدود والميزات التي ما زالت تحتاج خدمات خارجية.

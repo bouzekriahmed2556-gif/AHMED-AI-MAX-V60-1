@@ -1,0 +1,42 @@
+
+/* V40 INFINITY — premium blue workspace refresh; preserves V36 layout and control IDs. */
+:root{--infinity-blue:#56b8ff;--infinity-cyan:#62e0ed;--infinity-line:rgba(112,176,235,.22)}
+body{background:radial-gradient(ellipse at 48% -18%,rgba(28,105,177,.22),transparent 45%),#060b17}
+.app-shell{background:transparent}
+.sidebar,.max-companion{background:linear-gradient(155deg,rgba(17,31,53,.98),rgba(8,16,31,.98));border-color:var(--infinity-line)}
+.brand-mark{background:linear-gradient(145deg,#64d8ff,#2263bd);box-shadow:0 8px 30px rgba(42,145,226,.22)}
+.brand small,.eyebrow,.core-heading-copy small{color:#70d5f1;letter-spacing:1.3px}
+.new-chat,.send-button{background:linear-gradient(115deg,#2589d8,#2360bc 58%,#554cc2);box-shadow:0 8px 24px rgba(37,116,196,.2)}
+.new-chat:hover,.send-button:hover{filter:brightness(1.1)}
+.topbar{background:rgba(7,14,27,.84);border-bottom:1px solid var(--infinity-line);backdrop-filter:blur(18px)}
+.icon-btn,.release-version,.mode-trigger,.composer-box{border-color:var(--infinity-line)}
+.live-brain-pill{border-color:rgba(84,196,238,.32);background:rgba(18,93,139,.2);color:#9deaff}
+.unified-content{padding-top:24px}
+.welcome-panel{max-width:850px}
+.welcome-orb{background:radial-gradient(circle at 35% 30%,#c1f6ff,#3092df 55%,#152d73);box-shadow:0 0 55px rgba(59,164,244,.22)}
+.capability{background:linear-gradient(150deg,rgba(17,35,58,.98),rgba(11,21,38,.96));border-color:rgba(99,172,226,.18);box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.capability:hover{border-color:rgba(83,197,255,.7);box-shadow:0 12px 30px rgba(21,109,183,.16)}
+.unified-chat-log{scroll-behavior:auto;scroll-padding-bottom:28px;overscroll-behavior:contain}
+.message{gap:13px;animation:infinityMessageIn .22s ease-out}
+.message-avatar{background:linear-gradient(145deg,#183c67,#17284c);border-color:rgba(86,181,255,.34);color:#bceeff;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.user-message .message-avatar{background:linear-gradient(145deg,#164d54,#163b53);border-color:rgba(83,223,213,.3);color:#b5fff0}
+.message-body{min-width:0}
+.message-meta{color:#d4e8ff;font-size:11px;letter-spacing:.12px}
+.message-text{font-size:14px;line-height:1.95;color:#eaf3ff}
+.assistant-message .message-text{padding:2px 0 5px}
+.user-message .message-text{background:linear-gradient(145deg,rgba(24,43,68,.96),rgba(17,31,51,.96));border-color:rgba(94,166,225,.22);border-radius:5px 15px 15px 15px}
+.message-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px}
+.message-actions button{border:1px solid rgba(105,174,230,.22);background:rgba(29,64,101,.28);color:#bfe4ff;border-radius:8px;padding:6px 10px;font-size:10px;transition:background .15s,border-color .15s}
+.message-actions button:hover{background:rgba(38,120,184,.34);border-color:rgba(99,200,255,.6)}
+.message-file-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.message-file-list span{font-size:10px;color:#a8d9f8;border:1px solid rgba(92,180,225,.2);background:rgba(21,73,102,.22);border-radius:8px;padding:5px 8px}
+.composer-wrap{padding-bottom:16px}
+.composer-box{background:linear-gradient(150deg,rgba(15,27,46,.98),rgba(9,18,33,.98));box-shadow:0 16px 48px rgba(0,0,0,.26),0 0 0 1px rgba(61,138,198,.04)}
+.composer-box:focus-within{border-color:rgba(82,186,245,.62);box-shadow:0 0 0 3px rgba(53,151,217,.09),0 16px 48px rgba(0,0,0,.26)}
+.mode-chip.active,.mode-option.active{background:rgba(28,100,160,.34);border-color:rgba(80,186,241,.48);color:#c9efff}
+.attachment-chip{border-color:rgba(83,177,229,.28);background:rgba(20,74,106,.28)}
+#chatLog{scrollbar-color:rgba(82,156,210,.35) transparent}
+@keyframes infinityMessageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.unified-content{padding-inline:12px}.composer-wrap{padding-inline:12px}.topbar{gap:5px}.message{gap:8px}.message-avatar{width:30px;height:30px;flex-basis:30px}.message-text{font-size:13px}.message-actions button{padding:6px 8px}.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.unified-content{padding-inline:8px}.composer-wrap{padding-inline:8px}.message-actions{gap:4px}.message-actions button{font-size:9px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){.message{animation:none}}

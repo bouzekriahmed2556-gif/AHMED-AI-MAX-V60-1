@@ -1,0 +1,64 @@
+name = "ahmed-ai"
+workers_dev = true
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+compatibility_flags = ["fetch_redirect_error"]
+
+[ai]
+binding = "AI"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+not_found_handling = "single-page-application"
+
+# SaaS accounts, usage, subscriptions and payment state require Cloudflare D1.
+# Create the database with: npx wrangler d1 create ahmed-ai-db
+# Then replace the database_id below with the ID returned by Wrangler and uncomment this block.
+[[d1_databases]]
+binding = "DB"
+database_name = "ahmed-ai-db"
+database_id = "b9f215b6-a552-4798-b21a-4189ea9ebc60"
+
+[vars]
+AI_PROVIDER_ORDER = "nvidia,sambanova,openrouter,cloudflare"
+CLOUDFLARE_VISION_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
+# Owner account is recognized only after its D1 role has been manually promoted to admin.
+OWNER_EMAIL = "BOUZEKRIAHMED2556@GMAIL.COM"
+# Owner-only order: Groq is included last and is used only when its API key is configured.
+OWNER_AI_PROVIDER_ORDER = "nvidia,sambanova,openrouter,cloudflare"
+AI_ROUTE_CODE_ORDER = "nvidia,sambanova,openrouter,cloudflare"
+AI_ROUTE_REASONING_ORDER = "nvidia,sambanova,openrouter,cloudflare"
+AI_ROUTE_RESEARCH_ORDER = "nvidia,sambanova,openrouter,cloudflare"
+AI_ROUTE_CREATIVE_ORDER = "nvidia,sambanova,openrouter,cloudflare"
+ENABLE_GEMINI_PROVIDER = "false"
+# GEMINI_API_KEY is used only by the separate Google Search Grounding retrieval path.
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_GROUNDING_MODEL = "gemini-3.8-flash"
+GEMINI_TTS_ENABLED = "false"
+GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
+GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+NVIDIA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
+NVIDIA_VISION_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+SAMBANOVA_MODEL = "gemma-4-31B-it"
+SAMBANOVA_VISION_MODEL = "gemma-4-31B-it"
+SAMBANOVA_API_URL = "https://api.sambanova.ai/v1/chat/completions"
+GROQ_MODEL = "openai/gpt-oss-20b"
+ENABLE_GROQ_PAID = "false"
+ENABLE_CEREBRAS = "false"
+CEREBRAS_MODEL = "zai-glm-4.7"
+IMAGE_GENERATION_ENABLED = "true"
+DAILY_QUOTA_TIMEZONE = "Africa/Algiers"
+PUBLIC_APP_URL = "https://ahmed-ai-max.netlify.app/"
+CLOUDFLARE_ACCOUNT_ID = "0db6c2c38114e959e616dc69157ac2ac"
+CLOUDFLARE_D1_DATABASE_ID = "b9f215b6-a552-4798-b21a-4189ea9ebc60"
+OPENROUTER_MODEL = "openrouter/free"
+OPENROUTER_VISION_MODEL = "openrouter/free"
+CHARGILY_MODE = "test"
+PRO_PRICE_DZD = "500"
+ULTRA_PRICE_DZD = "1000"
+REGISTRATION_OPEN = "true"
+TURNSTILE_REQUIRED = "false"
+TURNSTILE_SITE_KEY = ""
+

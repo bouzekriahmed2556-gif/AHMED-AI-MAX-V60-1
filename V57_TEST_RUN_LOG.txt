@@ -1,0 +1,51 @@
+
+> ahmed-ai@57.0.0 test
+> node tests-smoke.mjs && node tests-owner-hq.mjs && node tests-v21.mjs && node tests-v22.mjs && node tests-v23-repair.mjs && node tests-v24-companion.mjs && node tests-v25-origin.mjs && node tests-v25-runtime.mjs && node tests-v25-stream-errors.mjs && node tests-v26-orbit.mjs && node tests-v27-nova.mjs && node tests-v27-boss.mjs && node tests-v27-provider-order.mjs && node tests-v27-login-provider-fix.mjs && node tests-v27-command-center.mjs && node tests-v28-local-core.mjs && node tests-v29-intelligence.mjs && node tests-v31-hybrid-brain.mjs && node tests-v32-auto-hybrid.mjs && node tests-v35-company-studio.mjs && node tests-v36-office.mjs && node tests-v40-infinity.mjs && node tests-v40-deploy.mjs && node tests-v41-neon-genesis.mjs && node tests-v42-beast-mode.mjs && node tests-v50-omega.mjs && node tests-v51-omega-evolution.mjs && node tests-v51-1-forge-stream-recovery.mjs && node tests-v52-chat-transport-diagnostics.mjs && node tests-v53-creative-universe.mjs && node tests-v54-forge-quality.mjs && node tests-v55-media-production.mjs && node tests-v56-project-quality.mjs && node tests-v56-office-media.mjs && node tests-v56-media-quality.mjs && node tests-v56-forge-runtime.mjs && node tests-v57-local-engine.mjs
+
+PASS: provider failover, bounded bodies, registration and Turnstile, atomic throttles, Chargily webhook signatures/idempotency, quota refunds and local reset, D1 binding, session cookies, account isolation, and API cache bypass.
+(node:6388) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: V22.1 OWNER HQ diagnostics and vision probe, V20 auth boundary, paginated user and billing directories, staged release rollout and beta allowlists, quota overrides, notes, session revocation, provider controls with last-provider protection, all feature flags, 260-user pagination, dynamic settings, maintenance registration blocking, incidents, Copilot aggregate-only prompt, append-only logs, auto session revocation, metadata export and OWNER UI.
+(node:6399) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: V21 password reset one-time tokens/session revocation, SSE decoding and live provider streaming, Brave web search normalization, secure proxy to the existing Render Runner, idempotent migration, and disabled cloud backup configuration for the website-only release.
+PASS: V22 provider diagnostics, key redaction, fresh-health routing, endpoint overrides, and vendor request formats
+(node:6421) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: V23.1 image routing, Cloudflare vision fallback, vendor vision models, repeatable D1 migrations, display-name persistence, and owner diagnostics view
+V25 companion and responsive shell regression checks passed.
+V25 companion lineage, local-device voice, 20 modes, membership separation and request diagnostics compatibility checks passed.
+PASS: chat owner initialization order, Worker unexpected-error boundary, correlation ID, safe public message, and secret-safe diagnostics.
+PASS: SSE provider interruption returns safe message and trace ID without exposing secrets.
+V26 regression compatibility within V27 NOVA, compact companion, contextual voice/personality, source dates, and accuracy policy checks passed.
+V27 NOVA: versioning, offline assets, local 2D avatar, responsive theme, voice cleanup and preserved composer controls passed.
+V27 BOSS checks passed.
+Current NVIDIA-primary provider order and Cloudflare-last fallback passed.
+NVIDIA-primary routing, adaptive fallback ordering, automatic failover, and timeout policy passed.
+NVIDIA-primary provider order, SambaNova endpoint, and public health probe passed.
+V27 NEURAL COMMAND CENTER: unique IDs, preserved real controls, independent transcript/composer, constrained code/tables, responsive breakpoints, reduced motion, and PWA assets passed.
+V32 automatic hybrid checks passed: Google + NVIDIA always-on; Ollama remains available but is not in the default chat route.
+V32 intelligence tests passed: Google Search Grounding, casual-turn search bypass, NVIDIA-only synthesis, source extraction and live-brain routing.
+V32 automatic hybrid tests passed: default Google grounding + NVIDIA synthesis + no-search greetings.
+V32 acceptance passed: auto hybrid route, no manual toggle, free working cosmetics, stable scroll and persistent sidebar across settings.
+V35 Company Studio acceptance checks passed.
+V35 SQLite migration and tenant-isolation checks passed.
+(node:6586) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+V36 compatibility and V42 office checks passed
+V42 Office and V41 compatibility acceptance passed: automatic format intent, no export buttons or print popups, valid OOXML files, PDF Blob generation, source-free presentation, Python limits, and preserved specialist panels.
+V40 deployment-script regression passed: CALL is used for npm/npx, errors remain visible, and Node.js is checked.
+V41 NEON GENESIS acceptance passed: three-panel neon workspace, six primary work modes, automatic document intent, real Word tables, self-contained PDF Blob path and native PowerPoint generator, smooth streaming, bounded Python artifact pipeline, local-core resources, PWA and deploy script.
+V42 BEAST MODE acceptance passed: Document Factory and App Forge ZIP, DOCX/XLSX/PPTX OOXML packages, locally generated PDF, native OOXML readers, upload capacity, image processing, bounded Python sandbox, PWA cache and deployment guard.
+V50 OMEGA acceptance passed: professional workspace, hidden source metadata, live follow stream, Game Studio, safe Forge checks, sandboxed browser preview with runtime error reporting, branded DOCX header/footer and formatted Excel package.
+V51 OMEGA EVOLUTION acceptance passed: natural-language composer routing, project token budget, expanded app stacks, safe path policy, JSON/local-import validation and Electron security gates.
+V52 Forge routing passed: NVIDIA final generation, Google Search retrieval kept separate, non-stream project delivery, and normal chat streaming preserved.
+V52 chat transport diagnostics passed: client trace ID, public Worker health probe, safe ID validation, and localized network-failure diagnosis.
+V53 Creative Universe acceptance passed: ten studios, NVIDIA Forge routing, validated production packs, image handoff, hidden-by-default sources, mobile styles and Worker version.
+V54 Forge Quality acceptance passed: provider file extraction, documentation repair, static websites, browser games, native Godot projects and test discovery.
+V55 Media Production acceptance passed: valid WAV PCM, SVG poster, OBJ/MTL geometry, ZIP archive, local video/trim wiring, browser limitations, NVIDIA-first routing and version/cache integration.
+V56 Project Quality acceptance passed: project inventory, README/tests, JavaScript syntax, missing-asset detection, secret-file detection.
+V56 Office acceptance passed: XLSX safe formulas + recalculation flags, DOCX/PPTX package structure, PDF searchable-text layer + pdftotext extraction, LibreOffice=pass.
+V56 Media Quality acceptance passed: 11 procedural 3D assets, OBJ/MTL/STL/OpenSCAD source, OpenSCAD compiled=11, Blender render script, PCM WAV, safe SVG and media resource cleanup.
+V56 Forge runtime acceptance passed: static HTML/CSS without JS, safe preview with preserved controls and inlined SVG, local asset failures, browser game contract, native Godot structure, secret rejection and honest manual acceptance docs.
+PASS: V57 local engine path and symlink containment, local-only browser URL policy, Worker secret validation, fixed FFmpeg/Blender-animation/Godot/OpenSCAD plans, code-execution consent gates, and generic-shell rejection.

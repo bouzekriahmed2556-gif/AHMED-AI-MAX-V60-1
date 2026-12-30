@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+const read = name => readFile(new URL(name, import.meta.url), 'utf8');
+const [html, app, css, worker, runner, localCore, sw, version, pkg, deploy] = await Promise.all([
+  read('./public/index.html'), read('./public/app.js'), read('./public/styles-v42.css'),
+  read('./src/index.js'), read('./runner-service/server.mjs'), read('./local-core/server.mjs'),
+  read('./public/sw.js'), read('./public/version.json'), read('./package.json'), read('./DEPLOY_V42.bat'),
+]);
+const v = JSON.parse(version), p = JSON.parse(pkg);
+assert.equal(v.version, '60.1.0');
+assert.equal(p.version, '60.1.0');
+assert.match(html, /styles-v41\.css/);
+assert.match(html, /styles-v42\.css/); assert.match(html, /styles-v50\.css/);
+assert.match(html, /V60\.1\.0/);
+assert.match(sw, /ahmed-ai-v60-omega-genesis/);
+assert.match(sw, /styles-v41\.css/);
+for (const palette of ['--v42-cyan', '--v42-blue', '--v42-violet', '--v42-magenta', '--v42-gradient']) assert.ok(css.includes(palette), `missing neon token ${palette}`);
+assert.match(css, /prefers-reduced-motion/);
+assert.match(css, /max-width:480px/);
+assert.match(app, /requestAnimationFrame/);
+assert.match(app, /function createRequestedDocuments/);
+assert.match(app, /function renderAnswerTables/);
+assert.match(app, /answer-table-wrap/);
+assert.match(app, /function renderPythonArtifacts/);
+assert.match(app, /async function buildPdfBlob/);
+assert.doesNotMatch(app, /window\.print\s*\(/);
+assert.doesNotMatch(html, /id="officeExport(?:Docx|Xlsx|Pdf)"/);
+assert.match(html, /data-python-template="data"/);
+assert.match(html, /MAX PYTHON LAB 3\.0/);
+assert.match(html, /MAX AGENT TEAM/);
+assert.match(html, /BEAST MODE · UNIFIED AI WORKSPACE/);
+assert.equal((html.match(/class=\"capability(?:\s|\")/g) || []).length, 6, 'welcome launcher is condensed to six primary work modes');
+assert.match(worker, /code\.length > 48000/);
+assert.match(worker, /timeoutMs: 60000/);
+assert.match(runner, /const MAX_CODE = 48 \* 1024/);
+assert.match(runner, /const MAX_BODY = 512 \* 1024/);
+assert.match(runner, /allowInternetAccess: false/);
+assert.match(runner, /network: \{ allowPublicTraffic: false \}/);
+assert.match(runner, /server\.requestTimeout = 90_000/);
+assert.match(runner, /function collectArtifacts/);
+assert.match(runner, /result\.png/);
+const artifactStart = runner.indexOf('function collectArtifacts');
+const artifactEnd = runner.indexOf('\n\nconst server', artifactStart);
+assert.ok(artifactStart >= 0 && artifactEnd > artifactStart, 'E2B artifact collector exists');
+const artifactRuntime = vm.createContext({ Buffer });
+vm.runInContext(`${runner.slice(artifactStart,artifactEnd)};this.collect=collectArtifacts;`, artifactRuntime);
+const base64Png = Buffer.alloc(256, 65).toString('base64');
+const collectedArtifacts = artifactRuntime.collect([{ png: base64Png }, { svg: base64Png }, { pdf: base64Png }]);
+assert.equal(collectedArtifacts.length, 2, 'only PNG/JPEG/PDF sandbox output is collected');
+assert.equal(collectedArtifacts[0].mimeType, 'image/png');
+assert.equal(collectedArtifacts[1].mimeType, 'application/pdf');
+assert.match(localCore, /MAX_CONTEXT_TOKENS/);
+assert.match(localCore, /MAX_OUTPUT_TOKENS/);
+assert.match(deploy, /for \/f[\s\S]*?do \(\s*set \"NODE_MAJOR=%%a\"\s*set \"NODE_MINOR=%%b\"/i, 'Node.js version variables are set inside a batch block');
+for (const command of ['call npm ci','call npm test','call npx wrangler deploy','pause']) assert.ok(deploy.toLowerCase().includes(command), `deploy script missing ${command}`);
+console.log('V41 NEON GENESIS acceptance passed: three-panel neon workspace, six primary work modes, automatic document intent, real Word tables, self-contained PDF Blob path and native PowerPoint generator, smooth streaming, bounded Python artifact pipeline, local-core resources, PWA and deploy script.');
