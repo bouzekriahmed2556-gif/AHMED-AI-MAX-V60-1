@@ -51,3 +51,15 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
       - name: Run the complete V60 regression suite
         run: npm test
+
+  merge-tested-evolution:
+    needs: validate
+    if: github.event_name == 'pull_request' && needs.validate.result == 'success' && startsWith(github.head_ref, 'autopilot/evolve-')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge only an Autopilot PR after the full suite passes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash
