@@ -1,0 +1,46 @@
+const token = process.env.GITHUB_TOKEN;
+const apiKey = process.env.NVIDIA_API_KEY;
+const [owner, repo] = (process.env.GITHUB_REPOSITORY || "").split("/");
+const base = process.env.BASE_BRANCH || "main";
+if (!token || !apiKey || !owner || !repo) throw new Error("Missing required GitHub/NVIDIA environment.");
+const api = "https://api.github.com";
+async function gh(path, options = {}) {
+  const r = await fetch(api + path, { ...options, headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28", ...(options.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`GitHub ${r.status}: ${JSON.stringify(j).slice(0, 1000)}`);
+  return j;
+}
+async function askNvidia(messages) {
+  const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "meta/llama-3.3-70b-instruct", temperature: 0.55, max_tokens: 6500, response_format: { type: "json_object" }, messages }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`NVIDIA ${r.status}: ${JSON.stringify(j).slice(0, 1000)}`);
+  return JSON.parse(j.choices?.[0]?.message?.content || "{}");
+}
+const repoInfo = await gh(`/repos/${owner}/${repo}`);
+const ref = await gh(`/repos/${owner}/${repo}/git/ref/heads/${base}`);
+const baseSha = ref.object.sha;
+const commit = await gh(`/repos/${owner}/${repo}/git/commits/${baseSha}`);
+const tree = await gh(`/repos/${owner}/${repo}/git/trees/${commit.tree.sha}?recursive=1`);
+const wanted = ["README_V60_AR.md", "package.json", "src/index.js", "public/index.html", "public/app.js", "public/styles.css"];
+const files = [];
+for (const path of wanted) {
+  const entry = (tree.tree || []).find(x => x.path === path && x.type === "blob" && x.size < 45000);
+  if (!entry) continue;
+  const file = await gh(`/repos/${owner}/${repo}/contents/${path}?ref=${base}`);
+  files.push({ path, content: Buffer.from(file.content || "", "base64").toString("utf8").slice(0, 16000) });
+}
+const prompt = `You are AHMED AI MAX autonomous product engineering. Evolve the product, not merely repair bugs: propose one meaningful new feature or product improvement each cycle, preserving existing behavior. Return JSON only: {"title":"...","summary":"...","files":[{"path":"src/... or public/... or tests/... or docs/...","content":"complete file content"}]}. Max 3 files. Only use paths under src/, public/, tests/, docs/. Never touch package.json, lockfiles, auth, billing, migrations, secrets, deployment config, or production data. No fake buttons, mock success, invented APIs, or untestable claims. If insufficient context, return an empty files array. Repo default branch: ${repoInfo.default_branch}.`;
+const proposal = await askNvidia([{ role: "system", content: "You are a careful senior product engineer. Return valid JSON only." }, { role: "user", content: prompt + "\n\n" + files.map(f => "FILE " + f.path + "\n" + f.content).join("\n---\n") }]);
+if (!Array.isArray(proposal.files) || proposal.files.length === 0) { console.log("No safe change proposed: " + (proposal.summary || "no proposal")); process.exit(0); }
+if (proposal.files.length > 3) throw new Error("Too many files proposed.");
+for (const f of proposal.files) { if (!/^(src|public|tests|docs)\/[A-Za-z0-9_./-]+$/.test(f.path) || f.path.includes("..") || typeof f.content !== "string") throw new Error("Unsafe file proposal: " + f.path); }
+const branch = "autopilot/evolve-" + new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
+await gh(`/repos/${owner}/${repo}/git/refs`, { method: "POST", body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: baseSha }) });
+const treeItems = [];
+for (const f of proposal.files) { const blob = await gh(`/repos/${owner}/${repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: f.content, encoding: "utf-8" }) }); treeItems.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha }); }
+const nextTree = await gh(`/repos/${owner}/${repo}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: commit.tree.sha, tree: treeItems }) });
+const nextCommit = await gh(`/repos/${owner}/${repo}/git/commits`, { method: "POST", body: JSON.stringify({ message: "Autopilot: " + String(proposal.title || "product evolution").slice(0, 100), tree: nextTree.sha, parents: [baseSha] }) });
+await gh(`/repos/${owner}/${repo}/git/refs/heads/${branch}`, { method: "PATCH", body: JSON.stringify({ sha: nextCommit.sha, force: false }) });
+const pr = await gh(`/repos/${owner}/${repo}/pulls`, { method: "POST", body: JSON.stringify({ title: String(proposal.title || "AHMED AI MAX evolution").slice(0, 240), head: branch, base, body: "## Product evolution\n\n" + (proposal.summary || "Focused improvement proposed by NVIDIA Autopilot.") + "\n\nThe full V60 regression suite ran before generation and will run again on this PR. Protected areas remain outside the agent write scope.\n\nGenerated by AHMED AI MAX Autopilot." }) });
+await gh(`/repos/${owner}/${repo}/actions/workflows/ahmed-autopilot.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: branch, inputs: { pr_number: String(pr.number) } }) });
+console.log(`Created PR #${pr.number} and dispatched full regression validation: ${pr.html_url}`);
