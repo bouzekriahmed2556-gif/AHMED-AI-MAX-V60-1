@@ -1,4 +1,4 @@
-name: AHMED AI MAX Autopilot
+name: AHMED AI MAX Gemini Autopilot
 
 on:
   schedule:
@@ -35,10 +35,11 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
           npm test
-      - name: Ask NVIDIA to evolve the product
+      - name: Ask Gemini to evolve the product
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
           GITHUB_REPOSITORY: ${{ github.repository }}
           BASE_BRANCH: main
         run: node .github/scripts/ahmed-autopilot.mjs
