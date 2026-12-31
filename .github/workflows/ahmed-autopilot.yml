@@ -1,8 +1,8 @@
-name: AHMED AI MAX Autopilot
+name: AHMED AI MAX Gemini Autopilot
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       pr_number:
@@ -18,8 +18,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: ahmed-autopilot-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: false
+  group: ahmed-autopilot-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   evolve:
@@ -31,14 +31,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run existing regression suite before proposing changes
+      - name: Install project dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
-          npm test
-      - name: Ask NVIDIA to evolve the product
+      - name: Run existing regression suite and preserve diagnostics
+        continue-on-error: true
+        run: |
+          set +e
+          npm test > autopilot-test.log 2>&1
+          code=$?
+          echo "Pre-generation npm test exit code: $code"
+          tail -n 220 autopilot-test.log > autopilot-test-summary.txt
+          if [ "$code" -eq 0 ]; then
+            echo "PRETEST_STATUS=passed" >> "$GITHUB_ENV"
+          else
+            echo "PRETEST_STATUS=failed" >> "$GITHUB_ENV"
+          fi
+      - name: Ask Gemini to evolve the product
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
           GITHUB_REPOSITORY: ${{ github.repository }}
           BASE_BRANCH: main
         run: node .github/scripts/ahmed-autopilot.mjs
@@ -62,12 +75,36 @@ jobs:
 
   merge-tested-evolution:
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && inputs.pr_number != '' && needs.validate.result == 'success'
+    if: (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pr_number != '')) && needs.validate.result == 'success'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install deployment dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
       - name: Merge only after the full regression suite passes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ inputs.pr_number }}
-        run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash
+          PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$EXPECTED_HEAD_SHA" ]; then
+            CURRENT_HEAD=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json headRefOid --jq .headRefOid)
+            if [ "$CURRENT_HEAD" != "$EXPECTED_HEAD_SHA" ]; then
+              echo "Skipping stale validation; PR head has moved."
+              exit 0
+            fi
+          fi
+          gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Cloudflare deploy skipped: CLOUDFLARE_API_TOKEN is not configured."
+            exit 0
+          fi
+          npx wrangler deploy
