@@ -72,6 +72,8 @@ jobs:
       - name: Install project dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
+      - name: Validate Autopilot script syntax
+        run: node --check .github/scripts/ahmed-autopilot.mjs
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
       - name: Install Playwright browsers
