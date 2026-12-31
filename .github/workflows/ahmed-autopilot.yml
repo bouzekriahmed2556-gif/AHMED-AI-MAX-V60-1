@@ -152,3 +152,32 @@ jobs:
             exit 0
           fi
           npx wrangler deploy
+
+  notify-owner:
+    needs: [evolve, validate, merge-tested-evolution]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Email owner with Autopilot cycle result
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: Bouzekriahmed2556@gmail.com
+          EVOLVE_RESULT: ${{ needs.evolve.result }}
+          VALIDATE_RESULT: ${{ needs.validate.result }}
+          MERGE_RESULT: ${{ needs.merge-tested-evolution.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ] || [ -z "$EMAIL_FROM" ]; then
+            echo "::warning::Email notification not sent. Add RESEND_API_KEY and EMAIL_FROM repository Actions secrets."
+            exit 0
+          fi
+          SUBJECT="AHMED AI MAX Autopilot: $EVENT_NAME - evolve=$EVOLVE_RESULT validate=$VALIDATE_RESULT merge=$MERGE_RESULT"
+          BODY=$(printf 'AHMED AI MAX Autopilot cycle report\\n\\nEvent: %s\\nEvolution: %s\\nValidation: %s\\nMerge/deploy: %s\\nCommit: %s\\nRun details: %s\\n' "$EVENT_NAME" "$EVOLVE_RESULT" "$VALIDATE_RESULT" "$MERGE_RESULT" "$COMMIT_SHA" "$RUN_URL")
+          PAYLOAD=$(jq -n --arg from "$EMAIL_FROM" --arg to "$EMAIL_TO" --arg subject "$SUBJECT" --arg text "$BODY" '{from:$from,to:[$to],subject:$subject,text:$text}')
+          curl --fail-with-body --silent --show-error https://api.resend.com/emails \\
+            -H "Authorization: Bearer $RESEND_API_KEY" \\
+            -H "Content-Type: application/json" \\
+            --data "$PAYLOAD"
