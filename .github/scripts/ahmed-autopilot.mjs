@@ -31,7 +31,7 @@ async function askGemini(messages) {
   if (!text) throw new Error("Gemini returned no candidate text: " + JSON.stringify(j.promptFeedback || {}));
   try { return JSON.parse(text); }
   catch {
-    const match = text.match(/\{[\\s\\S]*\}/);
+    const match = text.match(/\{[\s\S]*\}/);
     if (match) {
       try { return JSON.parse(match[0]); } catch {}
     }
