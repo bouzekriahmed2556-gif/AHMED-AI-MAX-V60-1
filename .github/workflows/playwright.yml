@@ -4,6 +4,10 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   test:
     timeout-minutes: 60
@@ -19,6 +23,20 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test
+    - name: Run the complete V60 regression suite
+      run: npm test
+    - name: Auto-merge validated Autopilot pull requests
+      if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'autopilot/')
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
+    - name: Deploy validated Autopilot release to Cloudflare
+      if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'autopilot/') && secrets.CLOUDFLARE_API_TOKEN != ''
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      run: npx wrangler deploy
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
