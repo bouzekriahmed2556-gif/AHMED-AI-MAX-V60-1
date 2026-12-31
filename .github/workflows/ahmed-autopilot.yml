@@ -18,8 +18,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: ahmed-autopilot-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: false
+  group: ahmed-autopilot-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   evolve:
@@ -92,8 +92,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
+          EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
+          if [ -n "$EXPECTED_HEAD_SHA" ]; then
+            CURRENT_HEAD=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json headRefOid --jq .headRefOid)
+            if [ "$CURRENT_HEAD" != "$EXPECTED_HEAD_SHA" ]; then
+              echo "Skipping stale validation; PR head has moved."
+              exit 0
+            fi
+          fi
           gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::notice::Cloudflare deploy skipped: CLOUDFLARE_API_TOKEN is not configured."
