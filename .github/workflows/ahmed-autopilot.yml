@@ -70,8 +70,12 @@ jobs:
       - name: Install project dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
       - name: Run the complete V60 regression suite
         run: npm test
+      - name: Run Playwright end-to-end tests
+        run: npx playwright test
 
   merge-tested-evolution:
     needs: validate
