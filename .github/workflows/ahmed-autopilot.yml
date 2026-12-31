@@ -2,7 +2,7 @@ name: AHMED AI MAX Gemini Autopilot
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       pr_number:
@@ -75,12 +75,19 @@ jobs:
 
   merge-tested-evolution:
     needs: validate
-    if: github.event_name == 'workflow_dispatch' && inputs.pr_number != '' && needs.validate.result == 'success'
+    if: (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pr_number != '')) && needs.validate.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Merge only after the full regression suite passes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ inputs.pr_number }}
-        run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash
+          PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Cloudflare deploy skipped: CLOUDFLARE_API_TOKEN is not configured."
+            exit 0
+          fi
+          npx wrangler deploy
