@@ -39,6 +39,12 @@ async function askGemini(messages) {
   }
 }
 const repoInfo = await gh(`/repos/${owner}/${repo}`);
+const openPulls = await gh(`/repos/${owner}/${repo}/pulls?state=open&base=${encodeURIComponent(base)}&per_page=100`);
+const pendingAutopilot = openPulls.find(pr => String(pr.head?.ref || "").startsWith("autopilot/"));
+if (pendingAutopilot) {
+  console.log("Autopilot cycle skipped: PR #" + pendingAutopilot.number + " is already awaiting validation/merge: " + pendingAutopilot.html_url);
+  process.exit(0);
+}
 const ref = await gh(`/repos/${owner}/${repo}/git/ref/heads/${base}`);
 const baseSha = ref.object.sha;
 const commit = await gh(`/repos/${owner}/${repo}/git/commits/${baseSha}`);
