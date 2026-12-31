@@ -63,7 +63,7 @@ const baseSha = ref.object.sha;
 const commit = await gh(`/repos/${owner}/${repo}/git/commits/${baseSha}`);
 const tree = await gh(`/repos/${owner}/${repo}/git/trees/${commit.tree.sha}?recursive=1`);
 const allEntries = (tree.tree || []).filter(x => x.type === "blob");
-const inventory = allEntries.filter(x => /^(src|public|tests|docs)\//.test(x.path) || /^tests-[^/]+\.mjs$/.test(x.path) && !/\.(png|jpg|jpeg|webp|svg|woff2?|mp4|zip)$/i.test(x.path)).map(x => `${x.path} (${x.size} bytes)`).slice(0, 260).join("\n");
+const inventory = allEntries.filter(x => (/^(src|public|tests|docs)\//.test(x.path) || /^tests-[^/]+\.mjs$/.test(x.path)) && !/\.(png|jpg|jpeg|webp|svg|woff2?|mp4|zip)$/i.test(x.path)).map(x => `${x.path} (${x.size} bytes)`).slice(0, 260).join("\n");
 const wanted = ["README_V60_AR.md", "package.json", "src/index.js", "public/index.html", "public/app.js", "public/styles.css", "public/styles-v60.css", "tests-v60-genesis.mjs", "tests-v60-1-render-cloud.mjs"];
 const files = [];
 for (const path of wanted) {
