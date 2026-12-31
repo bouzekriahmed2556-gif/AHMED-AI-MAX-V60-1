@@ -4,6 +4,10 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+concurrency:
+  group: ahmed-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
   pull-requests: write
@@ -31,7 +35,14 @@ jobs:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GH_REPO: ${{ github.repository }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
-      run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
+        EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        CURRENT_HEAD=$(gh pr view "$PR_NUMBER" --repo "$GH_REPO" --json headRefOid --jq .headRefOid)
+        if [ "$CURRENT_HEAD" != "$EXPECTED_HEAD_SHA" ]; then
+          echo "Skipping stale CI run; PR head has moved."
+          exit 0
+        fi
+        gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
     - name: Deploy validated Autopilot release to Cloudflare
       if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'autopilot/')
       env:
