@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 const workflow = await readFile(new URL('./.github/workflows/ahmed-autopilot.yml', import.meta.url), 'utf8');
 const pkg = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
 
-assert.match(workflow, /cron:\s*["']\\*\\/5 \\* \\* \\* \\*["']/);
+assert.ok(workflow.includes('cron: "*/5 * * * *"'), 'five-minute schedule must remain enabled');
 assert.match(workflow, /cancel-in-progress:\s*false/);
 assert.match(workflow, /NETLIFY_BUILD_HOOK:\s*\$\{\{\s*secrets\.NETLIFY_BUILD_HOOK\s*\}\}/);
 assert.match(workflow, /curl --fail-with-body[^\n]*--request POST "\$NETLIFY_BUILD_HOOK"/);
