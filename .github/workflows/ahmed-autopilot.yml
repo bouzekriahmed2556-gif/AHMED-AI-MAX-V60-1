@@ -31,10 +31,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run existing regression suite before proposing changes
+      - name: Install project dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
-          npm test
+      - name: Run existing regression suite and preserve diagnostics
+        continue-on-error: true
+        run: |
+          set +e
+          npm test > autopilot-test.log 2>&1
+          code=$?
+          echo "Pre-generation npm test exit code: $code"
+          tail -n 220 autopilot-test.log > autopilot-test-summary.txt
+          if [ "$code" -eq 0 ]; then
+            echo "PRETEST_STATUS=passed" >> "$GITHUB_ENV"
+          else
+            echo "PRETEST_STATUS=failed" >> "$GITHUB_ENV"
+          fi
       - name: Ask Gemini to evolve the product
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
