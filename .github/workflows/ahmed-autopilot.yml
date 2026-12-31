@@ -72,8 +72,39 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else npm install --ignore-scripts; fi
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
-      - name: Run the complete V60 regression suite
-        run: npm test
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+      - name: Run V60 regression suite
+        id: v60
+        continue-on-error: true
+        run: |
+          set +e
+          npm test > autopilot-v60.log 2>&1
+          code=$?
+          tail -n 180 autopilot-v60.log > autopilot-test-summary.txt
+          exit "$code"
+      - name: Run Playwright end-to-end tests
+        id: playwright
+        continue-on-error: true
+        run: |
+          set +e
+          npx playwright test > autopilot-playwright.log 2>&1
+          code=$?
+          cat autopilot-playwright.log >> autopilot-test-summary.txt
+          exit "$code"
+      - name: Ask Gemini to repair a failed Autopilot change
+        if: steps.v60.outcome == 'failure' || steps.playwright.outcome == 'failure'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          BASE_BRANCH: main
+          AUTOPILOT_REPAIR_PR_NUMBER: ${{ github.event_name == 'pull_request' && github.event.pull_request.number || inputs.pr_number }}
+        run: node .github/scripts/ahmed-autopilot.mjs
+      - name: Keep failed changes out of production
+        if: steps.v60.outcome == 'failure' || steps.playwright.outcome == 'failure'
+        run: exit 1
       - name: Run Playwright end-to-end tests
         run: npx playwright test
 
